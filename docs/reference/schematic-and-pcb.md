@@ -260,8 +260,10 @@ Note: the SN74LS07 is **not** used for the MOSFETs; it only buffers the MBI5026 
 - **Size**: the 2025-11-17 PCB PDF is exported at 1:1 and the board outline measures about **200 x 150 mm**
   (EasyEDA screenshot "PCB change 2026-01-25" shows a 144.78 mm dimension along the left edge; see the assumptions at the end).
 - **Layers**: 2-layer board. Red = TopLayer copper, blue = BottomLayer copper, yellow = top silkscreen, magenta = board
-  outline. Green lines are on the BottomSilk layer and cyan lines are long unrouted links; on the built board (photos) these
-  are made with insulated jumper wires.
+  outline. Green lines are on the BottomSilk layer and cyan lines are long unrouted links.
+- **Colour convention (author, 16/12/2026)**: the colours are a routing convention, not a rule. Red/blue = solder traces,
+  green/cyan = insulated jumper wires, used to keep the dense wiring in the middle understandable. Builders should pick
+  whichever is easier per connection; long red or blue traces can also be jumpers.
 - **Placement** (top view, as in the PNG):
   - Top-left: 6 MOSFETs in two rows of three (Q2 Q4 Q6 / Q1 Q3 Q5), their 180 Ohm and 7.5 k resistors between the rows,
     and the 6-pin **layer connector U16** to their right.
