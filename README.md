@@ -170,7 +170,10 @@ Không yêu cầu kinh nghiệm trước. [Lộ trình học](#vi-learning) li�
 
 - Mỏ hàn (loại chỉnh nhiệt sẽ dễ hàn hơn), thiếc hàn mảnh (nhóm dùng 63/37, 0.3 mm), mỡ hàn, hút thiếc hoặc dây hút thiếc
 - Đồng hồ vạn năng có chế độ đo thông mạch (kêu bíp)
-- Nguồn 5 V chịu được **ít nhất 1 A**: củ sạc USB-C cắm tường cắm vào ESP32, hoặc nguồn DC để bàn chỉnh về 5 V nối vào chân +5V/GND trên mạch. Trong báo cáo nhóm dùng nguồn NICE-POWER 30 V/10 A; sau đó tác giả nhận thấy chỉ cần cấp qua cổng USB-C của ESP32 là khối LED chạy tốt.
+- Nguồn 5 V. Báo cáo ghi dòng tối đa **0.55 A** (0.12 A cho phần mạch, khối LED tối đa 0.43 A), và khi chạy thực tế đo được 0.14 A. Dùng cách nào cũng được:
+  - cổng USB-C của ESP32, cấp từ củ sạc điện thoại hoặc laptop
+  - nguồn DC để bàn chỉnh 5 V nối vào chân +5V/GND trên mạch (báo cáo dùng nguồn NICE-POWER 30 V/10 A)
+  - cắm cả hai cùng lúc, tác giả xác nhận là an toàn
 - Kìm cắt, kìm mỏ dẹt, thước
 - Pin (hoặc nguồn 5 V) và điện trở để test LED và từng tầng (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** Với nguồn 5 V, dùng điện trở khoảng 150–220 Ω.
 - Khung cố định LED ([Bước 3](#vi-step3))
@@ -287,7 +290,7 @@ flowchart TD
 | Chuyển mức | Buffer cực thu hở **SN74LS07D** | MBI5026 cần V_IH ≥ 0.8 × VDD = 4 V khi cấp 5 V, nên chân 3.3 V không đủ. Mỗi ngõ ra của buffer được kéo lên 5 V qua **hai điện trở 1.2 kΩ mắc nối tiếp (2.4 kΩ)**. Kênh dùng: 1 = LATCH, 2 = SCK, 3 = MOSI, 6 = OE. Ngõ vào 4A và 5A không dùng. |
 | Công tắc tầng | P-MOSFET **IRF9Z24N** | Phải chịu được dòng của cả một tầng, 36 × 15 mA = **0.54 A** (giá trị trong Sheet). Điện tích cực G thấp (≈ 3 nC ở 3.3 V) nên đóng cắt trong ≈ 160 ns qua điện trở 180 Ω. Chân điều khiển ở mức THẤP thì tầng **sáng**; điện trở kéo lên 7.5 kΩ lên 5 V giữ mọi tầng **tắt** trong lúc vi điều khiển khởi động. Công suất tỏa nhiệt ước tính ≈ 0.36 W → dùng nhôm tản nhiệt TO-220 nhỏ. |
 | Tốc độ quét | SPI | Đẩy 48 bit mất 48 × 0.15 µs = 7.2 µs ở tốc độ nhanh nhất (≈ 6.67 MHz), cộng 0.5 µs trễ = **7.7 µs mỗi lần cập nhật**. Firmware dùng xung SPI 4 MHz. |
-| Nguồn | 5 V | Báo cáo ghi ESP32 và các IC dùng 0.12 A, khối LED dùng tối đa 0.43 A (mỗi lúc chỉ sáng 1 tầng), nên tối đa **5 V × 0.55 A = 2.75 W**. Khi chạy bình thường nguồn hiện 5.0 V / 0.14 A. Một tầng sáng hết ở 15.75 mA/LED là 0.57 A, nên hãy dùng nguồn chịu được ít nhất 1 A. Hai tụ 4700 µF hấp thụ dòng đột biến khi chuyển tầng, và mỗi IC có một tụ 100 nF đặt sát chân nguồn. |
+| Nguồn | 5 V | Báo cáo ghi ESP32 và các IC dùng 0.12 A, khối LED dùng tối đa 0.43 A (mỗi lúc chỉ sáng 1 tầng), nên tối đa **5 V × 0.55 A = 2.75 W**. Khi chạy bình thường nguồn hiện 5.0 V / 0.14 A. Hai tụ 4700 µF hấp thụ dòng đột biến khi chuyển tầng, và mỗi IC có một tụ 100 nF đặt sát chân nguồn. |
 | Cơ khí | Khoảng cách LED 20.3 mm | 20.3 mm ≈ 8 lỗ board test (mỗi lỗ 2.54 mm). Khối LED chiếm tối thiểu 124.34 mm → **board test tối thiểu 14 × 14 cm**. |
 
 **Bảng chân** (theo code và sơ đồ 25/01/2026):
@@ -389,18 +392,13 @@ Quy tắc bàn tay phải (theo chú thích trong code): ngón cái = **Z** (t�
    - **🤖** Nếu không thấy cổng nào, cài driver USB cho con chip nằm cạnh cổng USB trên board: **CH340** hoặc **CP210x**.
 8. **Bấm Upload** (→). **🤖** Nếu quá trình nạp dừng ở `Connecting....`, nhấn giữ nút **BOOT** trên ESP32 cho tới khi bắt đầu nạp.
 
-> [!CAUTION]
-> **Mỗi lúc chỉ dùng một nguồn 5 V.** Chân 5V của ESP32 nối thẳng vào đường +5V của mạch, nên USB và nguồn để bàn nối vào chân +5V/GND sẽ bị nối chung. Nếu đang dùng nguồn để bàn, hãy tắt nó trước khi cắm USB.
-
 <a id="vi-step8"></a>
 
 ### Bước 8: Cấp điện và test lần đầu
 
-1. Cắm ESP32 vào mạch và cấp điện bằng **một** nguồn 5 V:
-   - **Củ sạc USB-C cắm tường (≥ 1 A)** cắm vào ESP32. Tác giả nhận thấy chỉ cần nguồn này là khối LED chạy tốt.
-   - hoặc **nguồn để bàn** chỉnh 5.0 V nối vào chân +5V/GND (như trong báo cáo).
-2. Khi cần dùng Serial Monitor, cấp điện bằng cổng USB của laptop thay cho nguồn trên, mở **Tools → Serial Monitor**, chọn **115200 baud** và kiểu xuống dòng **"New Line"**.
-   > ⚠️ Dòng điện của khối LED có thể làm hỏng cổng USB của laptop, nên chỉ test ngắn khi cấp điện từ laptop, còn khi chạy bình thường hãy dùng củ sạc cắm tường. **🤖** `effect full` là lúc tốn dòng nhất (khoảng 0.7 A theo tính toán: 0.57 A cho một tầng sáng hết cộng 0.12 A cho phần mạch), cao hơn mức nhiều cổng USB laptop chịu được, nên chỉ chạy trong thời gian ngắn.
+1. Cắm ESP32 vào mạch và cấp điện bằng một trong các nguồn 5 V [ở trên](#vi-prereq): cổng USB-C của ESP32 (củ sạc hoặc laptop), nguồn để bàn nối vào chân +5V/GND, hoặc cả hai. Tác giả chạy khối LED chỉ bằng cổng USB-C từ laptop, và cắm thêm nguồn để bàn cùng lúc cũng không sao.
+2. Khi đã cắm laptop, mở **Tools → Serial Monitor**, chọn **115200 baud** và kiểu xuống dòng **"New Line"**.
+   > ⚠️ Như mọi mạch cấp điện qua USB, hãy cẩn thận với cổng laptop: kiểm tra mạch không bị chập (Bước 4) trước khi cắm.
 3. Nhấn nút **EN** (reset) trên ESP32. Serial Monitor sẽ hiện:
    ```
    Dabble ready. Waiting for connection...
@@ -775,7 +773,10 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 
 - Soldering iron (temperature-controlled is easier), thin solder (the team used 63/37, 0.3 mm), flux, desoldering pump or wick
 - Multimeter with continuity (beep) mode
-- A 5 V supply rated for **at least 1 A**: either a USB-C wall charger plugged into the ESP32, or a bench supply set to 5 V on the board's +5V/GND terminals. The report used a NICE-POWER 30 V/10 A bench supply; the author later found the cube runs fine from the ESP32's USB-C port alone.
+- A 5 V supply. The report gives a maximum draw of **0.55 A** (0.12 A for the electronics plus up to 0.43 A for the cube), and the cube drew 0.14 A while running. Any of these works:
+  - the USB-C port of the ESP32, from a phone charger or a laptop
+  - a bench supply set to 5 V on the board's +5V/GND terminals (the report used a NICE-POWER 30 V/10 A unit)
+  - both at the same time, which the author confirmed is safe
 - Side cutters, flat pliers, ruler
 - A battery (or 5 V) and a resistor to test LEDs and layers (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** With 5 V, use about 150–220 Ω.
 - The LED jig ([Step 3](#en-step3))
@@ -892,7 +893,7 @@ flowchart TD
 | Level shifter | **SN74LS07D** open-collector buffer | The MBI5026 needs V_IH ≥ 0.8 × VDD = 4 V at 5 V, so a 3.3 V pin is not enough. Each buffer output is pulled up to 5 V through **two 1.2 kΩ resistors in series (2.4 kΩ)**. Channels used: 1 = LATCH, 2 = SCK, 3 = MOSI, 6 = OE. Inputs 4A and 5A are unused. |
 | Layer switch | **IRF9Z24N** P-MOSFET | Must carry one full layer, 36 × 15 mA = **0.54 A** (Sheet value). Gate charge is low (≈ 3 nC at 3.3 V), so it switches in ≈ 160 ns through a 180 Ω gate resistor. A LOW on the gate pin turns the layer **on**; the 7.5 kΩ pull-up to 5 V keeps every layer **off** while the microcontroller boots. Estimated heat ≈ 0.36 W → small TO-220 heatsinks. |
 | Scan speed | SPI | Shifting 48 bits takes 48 × 0.15 µs = 7.2 µs at the fastest (≈ 6.67 MHz), + 0.5 µs overhead = **7.7 µs per update**. The firmware uses a 4 MHz SPI clock. |
-| Power | 5 V | The report gives 0.12 A for the ESP32 and ICs plus up to 0.43 A for the cube (only one layer is lit at a time), so **5 V × 0.55 A = 2.75 W** maximum. The bench supply showed 5.0 V / 0.14 A in normal running. A full layer at 15.75 mA per LED is 0.57 A, so use a supply rated for at least 1 A. Two 4700 µF capacitors absorb the current steps when layers switch, and there is a 100 nF capacitor next to each IC. |
+| Power | 5 V | The report gives 0.12 A for the ESP32 and ICs plus up to 0.43 A for the cube (only one layer is lit at a time), so **5 V × 0.55 A = 2.75 W** maximum. The bench supply showed 5.0 V / 0.14 A in normal running. Two 4700 µF capacitors absorb the current steps when layers switch, and there is a 100 nF capacitor next to each IC. |
 | Mechanics | 20.3 mm LED pitch | 20.3 mm ≈ 8 perfboard holes (2.54 mm each). Minimum cube footprint 124.34 mm → **perfboard at least 14 × 14 cm**. |
 
 **Pin map** (from the code and the 25/01/2026 schematic):
@@ -994,18 +995,13 @@ Right-hand rule (from the comment in the code): thumb = **Z** (layer, bottom →
    - **🤖** If no port appears, install the USB driver for the chip next to the USB connector: **CH340** or **CP210x**.
 8. **Click Upload** (→). **🤖** If the upload stops at `Connecting....`, hold the **BOOT** button on the ESP32 until the upload starts.
 
-> [!CAUTION]
-> **Use one 5 V source at a time.** The ESP32's 5V pin is wired to the board's +5V rail, so USB and a bench supply on the terminals would be joined. If a bench supply is connected, turn it off before plugging in USB.
-
 <a id="en-step8"></a>
 
 ### Step 8: First power-on test
 
-1. Plug the ESP32 into the board and power it from **one** 5 V source:
-   - **USB-C wall charger (≥ 1 A)** into the ESP32. The author found this alone runs the cube fine.
-   - or a **bench supply** at 5.0 V on the +5V/GND terminals (as in the report).
-2. For the Serial Monitor, power the board from the laptop's USB instead, open **Tools → Serial Monitor** and set **115200 baud** and line ending **"New Line"**.
-   > ⚠️ A laptop USB port can be damaged by the cube's current, so keep laptop-powered tests short and use a wall charger for normal running. **🤖** `effect full` is the heaviest load (about 0.7 A by calculation: 0.57 A for a full layer plus 0.12 A for the electronics), more than many laptop ports are rated for, so run it only briefly.
+1. Plug the ESP32 into the board and power it with any 5 V source from the [list above](#en-prereq): the ESP32's USB-C port (charger or laptop), a bench supply on the +5V/GND terminals, or both. The author runs the cube from the laptop's USB-C alone, and having the bench supply connected at the same time does no harm.
+2. With the laptop connected, open **Tools → Serial Monitor** and set **115200 baud** and line ending **"New Line"**.
+   > ⚠️ As with any USB-powered project, take normal care with the laptop port: check for shorts on the board (Step 4) before plugging it in.
 3. Press **EN** (reset) on the ESP32. The Serial Monitor shows:
    ```
    Dabble ready. Waiting for connection...

@@ -29,8 +29,8 @@
 | Layer switch | 6 × IRF9Z24N; FETn → 180 Ω → gate; 7.5 kΩ gate pull-up to 5 V; active LOW | [Report] Table 5.4, [Sch] |
 | MOSFET calc | Qg 3 nC, I_on 18 mA, t_on 163.6 ns, t_off 157.9 ns, Rds 1.25 Ω, P 0.3645 W | [Report] Table 5.4, [Sheet] |
 | Scan budget | 48 bits × 0.15 µs = 7.2 µs + 0.5 µs = 7.7 µs per layer update (max 6.67 MHz) | [Report] Table 5.2 |
-| Power | 5 V bench supply (NICE-POWER 30 V-10 A) in the report. ESP32 + ICs 0.12 A, cube ≤ 0.43 A → 2.75 W max. Running: 5.0 V / 0.14 A. The author later found USB-C into the ESP32 alone runs the cube; use a wall charger, not a laptop port (risk to the port); never two 5 V sources at once | [Report] §5.2.1.5, [Photo], author |
-| Layer current | 36 × 15 mA = 540 mA (Sheet); 36 × 15.75 mA = 567 mA (calc) | [Sheet], [AI] |
+| Power | 5 V bench supply (NICE-POWER 30 V-10 A) in the report. ESP32 + ICs 0.12 A, cube ≤ 0.43 A → 2.75 W max. Running: 5.0 V / 0.14 A. Author: USB-C into the ESP32 alone runs the cube, from a charger or a laptop; bench supply and laptop USB connected together is safe; a 1 A supply is not required | [Report] §5.2.1.5, [Photo], author |
+| Layer current | 36 × 15 mA = 540 mA worst-case design value (Sheet); report gives cube max 0.43 A | [Sheet], [Report] |
 | Decoupling | 2 × 4700 µF 16 V; 100 nF per IC; 3 × 100 nF on +5V and 2 × 100 nF at STM32 (25/01/2026) | [Sch] |
 | Jig | Mica 121.5 × 121.5 × 3 mm, 6 × 6 holes Ø5.05 mm, pitch 20.3 mm (0.5 mm shorter than the leg); hole = LED Ø + 0.05 mm | [Report] §5.2.1.6, [Sheet] |
 | Layer spacing | Equal to horizontal pitch | [Sheet] jig task |

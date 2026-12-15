@@ -27,13 +27,13 @@
 
 ## Unverified (AI) statements in the README
 
-Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP210x, BOOT button, partition scheme, the ≈0.7 A worst-case current for `effect full`, flashing STM32 off-board, putting LEDs upside down in the jig, spacer blocks, testing each LED before soldering. Confirm or replace with the team's own practice.
+Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP210x, BOOT button, partition scheme, flashing STM32 off-board, putting LEDs upside down in the jig, spacer blocks, testing each LED before soldering. Confirm or replace with the team's own practice.
 
 ## Answered by the author (16/12/2026)
 
 - DabbleESP32 version: 1.5.1 (comment at the top of the `.ino`).
 - STM32 (Bluetooth-only) mode: tested on the final hardware.
-- Power: the bench supply is optional; USB-C into the ESP32 runs the cube. Use a wall charger; a laptop port may be damaged.
+- Power: max 0.55 A per the report, 0.14 A measured; USB-C into the ESP32 (charger or laptop) runs the cube; bench supply plus laptop USB together is safe.
 - License: free for any use including commercial, with credit → MIT (code) + CC BY 4.0 (hardware design, docs, media).
 
 ## Still open
