@@ -24,15 +24,19 @@
 - Unused SN74LS07 inputs left floating on the built board. [Code comment]
 - Image/video/GIF playback dropped at the idea stage. [Report] Table 3.2
 - `effect 0` (CLEAR) stops refreshing, so the last layer drawn may stay lit until `restart`. [AI, from reading the code]
-- No LICENSE file. [repo]
 
 ## Unverified (AI) statements in the README
 
-Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP210x, BOOT button, partition scheme, USB/bench-supply back-feed advice, flashing STM32 off-board, putting LEDs upside down in the jig, spacer blocks, testing each LED before soldering. Confirm or replace with the team's own practice.
+Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP210x, BOOT button, partition scheme, the ≈0.7 A worst-case current for `effect full`, flashing STM32 off-board, putting LEDs upside down in the jig, spacer blocks, testing each LED before soldering. Confirm or replace with the team's own practice.
 
-## Questions only the team can answer
+## Answered by the author (16/12/2026)
 
-- Exact DabbleESP32 library version used (the library is now at 1.6.x).
-- Was the STM32 (Bluetooth-only) mode fully tested on the final hardware?
-- Which ESP32 USB-UART chip is on the board used, and was the bench supply connected while using the Serial Monitor?
-- Licence the team wants for hardware (e.g. CERN-OHL), code (e.g. MIT) and docs (e.g. CC BY-SA).
+- DabbleESP32 version: 1.5.1 (comment at the top of the `.ino`).
+- STM32 (Bluetooth-only) mode: tested on the final hardware.
+- Power: the bench supply is optional; USB-C into the ESP32 runs the cube. Use a wall charger; a laptop port may be damaged.
+- License: free for any use including commercial, with credit → MIT (code) + CC BY 4.0 (hardware design, docs, media).
+
+## Still open
+
+- Which USB-UART chip is on the ESP32 board used (for driver instructions).
+- Confirm the 🤖 tips above with the team's own practice.

@@ -5,7 +5,6 @@
 
 ## More documentation
 
-- Add a LICENSE (hardware, code and docs can differ; see [open-items.md](open-items.md)).
 - Add photos of each build stage from Drive to the README steps (OSHWA best practice: multiple viewpoints and assembly stages). Drive file IDs are in [../reference/drive-pictures.md](../reference/drive-pictures.md).
 - Export Gerber/PDF of the 25/01/2026 PCB next to the EasyEDA source, so the board can be ordered as a real PCB.
 - Replace the 🤖 tips with the team's own practice once confirmed.

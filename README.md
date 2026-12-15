@@ -103,7 +103,7 @@ Dự án do nhóm L13-05 (4 sinh viên năm nhất) thực hiện cho môn *Nh�
 > [!NOTE]
 > Nhóm có dự định hiển thị điểm (đã có file font và hàm `renderChar()`), nhưng `renderChar()` vẫn đang trống, nên **khối LED chưa hiển thị điểm**.
 
-**Trạng thái dự án:** đã hoàn thành. Bản ESP32 xong vào tháng 12/2025, bản STM32 được thêm vào tháng 01/2026. Hướng dẫn này được viết sau khi làm xong; nếu bước nào chưa rõ hoặc chưa đúng, hãy [mở issue](https://github.com/123khg/LED_Cube_6x6x6/issues).
+**Trạng thái dự án:** đã hoàn thành. Bản ESP32 xong vào tháng 12/2025; bản STM32 được thêm và test xong vào tháng 01/2026. Hướng dẫn này được viết sau khi làm xong; nếu bước nào chưa rõ hoặc chưa đúng, hãy [mở issue](https://github.com/123khg/LED_Cube_6x6x6/issues).
 
 ### 🧰 Công nghệ sử dụng
 
@@ -170,7 +170,7 @@ Không yêu cầu kinh nghiệm trước. [Lộ trình học](#vi-learning) li�
 
 - Mỏ hàn (loại chỉnh nhiệt sẽ dễ hàn hơn), thiếc hàn mảnh (nhóm dùng 63/37, 0.3 mm), mỡ hàn, hút thiếc hoặc dây hút thiếc
 - Đồng hồ vạn năng có chế độ đo thông mạch (kêu bíp)
-- Nguồn 5 V cấp được **ít nhất 1 A**. Nhóm dùng nguồn DC để bàn NICE-POWER 30 V/10 A chỉnh về 5 V.
+- Nguồn 5 V chịu được **ít nhất 1 A**: củ sạc USB-C cắm tường cắm vào ESP32, hoặc nguồn DC để bàn chỉnh về 5 V nối vào chân +5V/GND trên mạch. Trong báo cáo nhóm dùng nguồn NICE-POWER 30 V/10 A; sau đó tác giả nhận thấy chỉ cần cấp qua cổng USB-C của ESP32 là khối LED chạy tốt.
 - Kìm cắt, kìm mỏ dẹt, thước
 - Pin (hoặc nguồn 5 V) và điện trở để test LED và từng tầng (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** Với nguồn 5 V, dùng điện trở khoảng 150–220 Ω.
 - Khung cố định LED ([Bước 3](#vi-step3))
@@ -181,7 +181,7 @@ Không yêu cầu kinh nghiệm trước. [Lộ trình học](#vi-learning) li�
 |---|---|---|
 | [Arduino IDE](https://www.arduino.cc/en/software) | Nạp code ESP32 | bản 2.x bất kỳ |
 | Board package **esp32 by Espressif Systems** | Hỗ trợ ESP32 trong Arduino IDE | **Đúng bản 2.0.14.** Sheet ghi DabbleESP32 bị lỗi với các bản mới hơn 2.0.14. |
-| Thư viện **DabbleESP32** | Tay cầm Bluetooth | cài từ Library Manager của Arduino |
+| Thư viện **DabbleESP32** | Tay cầm Bluetooth | **1.5.1** (ghi ở đầu file code) |
 | App **Dabble** của STEMpedia | Tay cầm trên điện thoại | Google Play / App Store |
 | [EasyEDA](https://easyeda.com/) | Mở hoặc sửa sơ đồ mạch và PCB | [dự án của nhóm][easyeda-url] |
 | [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + mạch nạp ST-Link | Chỉ cho lựa chọn STM32 | — |
@@ -382,7 +382,7 @@ Quy tắc bàn tay phải (theo chú thích trong code): ngón cái = **Z** (t�
 2. **Cài Arduino IDE 2.x** từ [arduino.cc](https://www.arduino.cc/en/software).
 3. **Cài board package ESP32 bản 2.0.14.** Nếu Arduino IDE không có sẵn, thêm link `https://espressif.github.io/arduino-esp32/package_esp32_index.json` vào **File → Preferences → Additional boards manager URLs**. Sau đó mở **Tools → Board → Boards Manager** → tìm `esp32` → ở mục **esp32 by Espressif Systems**, chọn phiên bản **2.0.14** trong danh sách → **Install**. Nếu máy đang có bản 3.x, chọn 2.0.14 rồi bấm cài để hạ phiên bản.
    > ⚠️ Sheet ghi DabbleESP32 bị lỗi tương thích với ESP32 bản mới hơn 2.0.14. Bản 2.0.14 là bản nhóm đã dùng để làm và test dự án.
-4. **Cài thư viện Dabble.** **Sketch → Include Library → Manage Libraries** → tìm `DabbleESP32` → **Install** (báo cáo mục 5.3.2).
+4. **Cài thư viện Dabble.** **Sketch → Include Library → Manage Libraries** → tìm `DabbleESP32` → chọn phiên bản **1.5.1** → **Install** (báo cáo mục 5.3.2; phiên bản lấy từ chú thích đầu file `.ino`).
 5. **Mở** file `LED_Cube_6x6x6.ino`.
 6. **Chọn board.** **Tools → Board → esp32 → ESP32 Dev Module**.
 7. **Cắm ESP32** bằng dây USB có truyền dữ liệu và chọn cổng trong **Tools → Port** (`COMx` trên Windows, `/dev/ttyUSBx` trên Linux).
@@ -390,15 +390,17 @@ Quy tắc bàn tay phải (theo chú thích trong code): ngón cái = **Z** (t�
 8. **Bấm Upload** (→). **🤖** Nếu quá trình nạp dừng ở `Connecting....`, nhấn giữ nút **BOOT** trên ESP32 cho tới khi bắt đầu nạp.
 
 > [!CAUTION]
-> **🤖 Nguồn điện khi nạp code.** Chân 5V của ESP32 nối thẳng vào đường +5V của mạch. Khi nạp code, hãy **tắt nguồn 5 V** (hoặc rút ESP32 ra khỏi mạch) và để cổng USB cấp điện cho ESP32.
+> **Mỗi lúc chỉ dùng một nguồn 5 V.** Chân 5V của ESP32 nối thẳng vào đường +5V của mạch, nên USB và nguồn để bàn nối vào chân +5V/GND sẽ bị nối chung. Nếu đang dùng nguồn để bàn, hãy tắt nó trước khi cắm USB.
 
 <a id="vi-step8"></a>
 
 ### Bước 8: Cấp điện và test lần đầu
 
-1. Cắm ESP32 vào mạch. Chỉnh nguồn về **5.0 V** rồi nối vào chân +5V và GND. **🤖** Nếu nguồn có chỉnh giới hạn dòng, đặt khoảng 1 A.
-2. Bật nguồn, cắm USB, mở **Tools → Serial Monitor**, chọn **115200 baud** và kiểu xuống dòng **"New Line"**.
-   > **🤖** USB không đủ dòng để chạy khối LED, nên khi test cần cắm cả nguồn lẫn USB. Lúc đó 5 V của USB và 5 V của nguồn bị nối chung qua chân 5V của ESP32. Nhiều board ESP32 có diode chặn dòng chạy ngược về máy tính, nhưng hãy kiểm tra board của bạn. Nếu không chắc, dùng dây USB đã cắt sợi 5 V hoặc dùng bộ cách ly USB.
+1. Cắm ESP32 vào mạch và cấp điện bằng **một** nguồn 5 V:
+   - **Củ sạc USB-C cắm tường (≥ 1 A)** cắm vào ESP32. Tác giả nhận thấy chỉ cần nguồn này là khối LED chạy tốt.
+   - hoặc **nguồn để bàn** chỉnh 5.0 V nối vào chân +5V/GND (như trong báo cáo).
+2. Khi cần dùng Serial Monitor, cấp điện bằng cổng USB của laptop thay cho nguồn trên, mở **Tools → Serial Monitor**, chọn **115200 baud** và kiểu xuống dòng **"New Line"**.
+   > ⚠️ Dòng điện của khối LED có thể làm hỏng cổng USB của laptop, nên chỉ test ngắn khi cấp điện từ laptop, còn khi chạy bình thường hãy dùng củ sạc cắm tường. **🤖** `effect full` là lúc tốn dòng nhất (khoảng 0.7 A theo tính toán: 0.57 A cho một tầng sáng hết cộng 0.12 A cho phần mạch), cao hơn mức nhiều cổng USB laptop chịu được, nên chỉ chạy trong thời gian ngắn.
 3. Nhấn nút **EN** (reset) trên ESP32. Serial Monitor sẽ hiện:
    ```
    Dabble ready. Waiting for connection...
@@ -602,7 +604,13 @@ Do nhóm tự viết (nguồn chính xác):
 
 ### 📜 Giấy phép
 
-Repo hiện chưa có file giấy phép (license), nên mặc định thuộc bản quyền của tác giả. Vui lòng liên hệ tác giả trước khi dùng lại thiết kế hoặc code trong sản phẩm công bố của bạn.
+Được tự do sử dụng, chia sẻ, chỉnh sửa và bán, kể cả mục đích thương mại, **miễn là ghi công nhóm tác giả gốc** (nhóm L13-05, ĐH Bách Khoa TP.HCM: Nguyễn Phước Khang, Nguyễn Phúc Khang, Nguyễn Lưu Gia Huy, Nguyễn Nhất Huy) và dẫn link tới repo này.
+
+| Phần | Giấy phép |
+|---|---|
+| Mã nguồn (`LED_Cube_6x6x6.ino`, các file của nhóm trong `STM32F103C8T6/Core`, `pwm plotter.py`) | [MIT](LICENSE) |
+| Thiết kế phần cứng (sơ đồ nguyên lý, PCB, bản vẽ khung), tài liệu, báo cáo, hình và ảnh | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+| File của bên thứ ba: datasheet trong `Materials/` và driver HAL/CMSIS của ST trong `STM32F103C8T6/Drivers` | Theo giấy phép riêng của chúng |
 
 ### 📞 Liên hệ
 
@@ -700,7 +708,7 @@ The project was made by group L13-05 (four first-year students) for the course *
 > [!NOTE]
 > A score display was planned (there is a font file and a `renderChar()` function), but `renderChar()` is still empty, so **the cube does not show the score**.
 
-**Project status:** complete. The ESP32 version was finished in December 2025 and the STM32 revision was added in January 2026. This guide was written after the build; if a step is unclear or wrong, please [open an issue](https://github.com/123khg/LED_Cube_6x6x6/issues).
+**Project status:** complete. The ESP32 version was finished in December 2025; the STM32 revision was added and tested in January 2026. This guide was written after the build; if a step is unclear or wrong, please [open an issue](https://github.com/123khg/LED_Cube_6x6x6/issues).
 
 ### 🧰 Built with
 
@@ -767,7 +775,7 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 
 - Soldering iron (temperature-controlled is easier), thin solder (the team used 63/37, 0.3 mm), flux, desoldering pump or wick
 - Multimeter with continuity (beep) mode
-- 5 V power supply that can give **at least 1 A**. The team used a NICE-POWER 30 V/10 A bench supply set to 5 V.
+- A 5 V supply rated for **at least 1 A**: either a USB-C wall charger plugged into the ESP32, or a bench supply set to 5 V on the board's +5V/GND terminals. The report used a NICE-POWER 30 V/10 A bench supply; the author later found the cube runs fine from the ESP32's USB-C port alone.
 - Side cutters, flat pliers, ruler
 - A battery (or 5 V) and a resistor to test LEDs and layers (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** With 5 V, use about 150–220 Ω.
 - The LED jig ([Step 3](#en-step3))
@@ -778,7 +786,7 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 |---|---|---|
 | [Arduino IDE](https://www.arduino.cc/en/software) | Flashing the ESP32 | any 2.x |
 | Board package **esp32 by Espressif Systems** | ESP32 support in Arduino IDE | **2.0.14 exactly.** The Sheet notes that DabbleESP32 breaks on versions above 2.0.14. |
-| Library **DabbleESP32** | Bluetooth gamepad | from the Arduino Library Manager |
+| Library **DabbleESP32** | Bluetooth gamepad | **1.5.1** (noted at the top of the code) |
 | **Dabble** app by STEMpedia | Phone gamepad | Google Play / App Store |
 | [EasyEDA](https://easyeda.com/) | Opening or changing the schematic and PCB | [the team's project][easyeda-url] |
 | [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + an ST-Link programmer | Only for the STM32 option | — |
@@ -979,7 +987,7 @@ Right-hand rule (from the comment in the code): thumb = **Z** (layer, bottom →
 2. **Install Arduino IDE 2.x** from [arduino.cc](https://www.arduino.cc/en/software).
 3. **Install the ESP32 board package, version 2.0.14.** If Arduino IDE doesn't list it, first add `https://espressif.github.io/arduino-esp32/package_esp32_index.json` under **File → Preferences → Additional boards manager URLs**. Then open **Tools → Board → Boards Manager** → search `esp32` → in **esp32 by Espressif Systems**, pick version **2.0.14** from the drop-down → **Install**. If you already have 3.x installed, pick 2.0.14 and install it to downgrade.
    > ⚠️ The Sheet notes that DabbleESP32 breaks with ESP32 core versions above 2.0.14. 2.0.14 is the version this project was built and tested with.
-4. **Install the Dabble library.** **Sketch → Include Library → Manage Libraries** → search `DabbleESP32` → **Install** (report §5.3.2).
+4. **Install the Dabble library.** **Sketch → Include Library → Manage Libraries** → search `DabbleESP32` → pick version **1.5.1** → **Install** (report §5.3.2; version from the comment at the top of the `.ino`).
 5. **Open** `LED_Cube_6x6x6.ino`.
 6. **Choose the board.** **Tools → Board → esp32 → ESP32 Dev Module**.
 7. **Connect the ESP32** with a USB data cable and pick its port in **Tools → Port** (`COMx` on Windows, `/dev/ttyUSBx` on Linux).
@@ -987,15 +995,17 @@ Right-hand rule (from the comment in the code): thumb = **Z** (layer, bottom →
 8. **Click Upload** (→). **🤖** If the upload stops at `Connecting....`, hold the **BOOT** button on the ESP32 until the upload starts.
 
 > [!CAUTION]
-> **🤖 Power while flashing.** The ESP32's 5V pin is wired to the board's +5V rail. To flash, **turn the bench supply off** (or take the ESP32 out of its headers) and let USB power the ESP32.
+> **Use one 5 V source at a time.** The ESP32's 5V pin is wired to the board's +5V rail, so USB and a bench supply on the terminals would be joined. If a bench supply is connected, turn it off before plugging in USB.
 
 <a id="en-step8"></a>
 
 ### Step 8: First power-on test
 
-1. Plug the ESP32 into the board. Set the bench supply to **5.0 V** and connect it to the +5V and GND inputs. **🤖** If your supply has a current limit, set it to about 1 A.
-2. Turn the supply on, connect USB, open **Tools → Serial Monitor** and set **115200 baud** and line ending **"New Line"**.
-   > **🤖** USB alone can't power the cube, so for this test both the supply and USB are connected. That joins USB 5 V and the supply's 5 V through the ESP32's 5V pin. Many ESP32 boards have a diode that stops current flowing back into the computer, but check your board. If you are unsure, use a USB cable with its 5 V wire cut, or a USB isolator.
+1. Plug the ESP32 into the board and power it from **one** 5 V source:
+   - **USB-C wall charger (≥ 1 A)** into the ESP32. The author found this alone runs the cube fine.
+   - or a **bench supply** at 5.0 V on the +5V/GND terminals (as in the report).
+2. For the Serial Monitor, power the board from the laptop's USB instead, open **Tools → Serial Monitor** and set **115200 baud** and line ending **"New Line"**.
+   > ⚠️ A laptop USB port can be damaged by the cube's current, so keep laptop-powered tests short and use a wall charger for normal running. **🤖** `effect full` is the heaviest load (about 0.7 A by calculation: 0.57 A for a full layer plus 0.12 A for the electronics), more than many laptop ports are rated for, so run it only briefly.
 3. Press **EN** (reset) on the ESP32. The Serial Monitor shows:
    ```
    Dabble ready. Waiting for connection...
@@ -1268,7 +1278,13 @@ Written by the team (source of truth):
 
 ### 📜 License
 
-The repository does not include a license file yet, so default copyright applies. Please contact the author before reusing the design or code in your own published work.
+Free to use, share, modify and sell, including commercially, **as long as you credit the original creators** (group L13-05, HCMUT: Nguyễn Phước Khang, Nguyễn Phúc Khang, Nguyễn Lưu Gia Huy, Nguyễn Nhất Huy) and link to this repository.
+
+| Part | License |
+|---|---|
+| Source code (`LED_Cube_6x6x6.ino`, the team's files in `STM32F103C8T6/Core`, `pwm plotter.py`) | [MIT](LICENSE) |
+| Hardware design (schematics, PCB, jig drawing), documentation, report, figures and photos | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+| Third-party files: the datasheets in `Materials/` and ST's HAL/CMSIS drivers in `STM32F103C8T6/Drivers` | Their own licenses |
 
 ### 📞 Contact
 

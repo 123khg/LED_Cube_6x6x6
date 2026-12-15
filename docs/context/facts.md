@@ -14,7 +14,7 @@
 | Repo | https://github.com/123khg/LED_Cube_6x6x6 | [Report] refs |
 | Motivation | Creative, covers the skills an Electrical-faculty student needs; decorative lamp; aimed at the BK Science & Engineering Day contest (photo "Ngày hội KHKT BK.jpg" on Drive) | [Report] §2, [Drive] |
 | Idea choice | Images/video scored 4/5/5 = 14; Snake 2/4/4 = 10 (complexity/workload/time) → Snake with Dabble app | [Report] Table 3.2 |
-| License | No LICENSE file in the repo | repo |
+| License | Code MIT (`LICENSE`); hardware design, docs, figures, photos CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`); third-party datasheets and ST drivers keep their own. Author's intent: free for any use incl. commercial, with credit | author (thread, 16/12/2026) |
 
 ## Hardware
 
@@ -29,7 +29,7 @@
 | Layer switch | 6 × IRF9Z24N; FETn → 180 Ω → gate; 7.5 kΩ gate pull-up to 5 V; active LOW | [Report] Table 5.4, [Sch] |
 | MOSFET calc | Qg 3 nC, I_on 18 mA, t_on 163.6 ns, t_off 157.9 ns, Rds 1.25 Ω, P 0.3645 W | [Report] Table 5.4, [Sheet] |
 | Scan budget | 48 bits × 0.15 µs = 7.2 µs + 0.5 µs = 7.7 µs per layer update (max 6.67 MHz) | [Report] Table 5.2 |
-| Power | 5 V bench supply (NICE-POWER 30 V-10 A). ESP32 + ICs 0.12 A, cube ≤ 0.43 A → 2.75 W max. Running: 5.0 V / 0.14 A | [Report] §5.2.1.5, [Photo] |
+| Power | 5 V bench supply (NICE-POWER 30 V-10 A) in the report. ESP32 + ICs 0.12 A, cube ≤ 0.43 A → 2.75 W max. Running: 5.0 V / 0.14 A. The author later found USB-C into the ESP32 alone runs the cube; use a wall charger, not a laptop port (risk to the port); never two 5 V sources at once | [Report] §5.2.1.5, [Photo], author |
 | Layer current | 36 × 15 mA = 540 mA (Sheet); 36 × 15.75 mA = 567 mA (calc) | [Sheet], [AI] |
 | Decoupling | 2 × 4700 µF 16 V; 100 nF per IC; 3 × 100 nF on +5V and 2 × 100 nF at STM32 (25/01/2026) | [Sch] |
 | Jig | Mica 121.5 × 121.5 × 3 mm, 6 × 6 holes Ø5.05 mm, pitch 20.3 mm (0.5 mm shorter than the leg); hole = LED Ø + 0.05 mm | [Report] §5.2.1.6, [Sheet] |
@@ -55,8 +55,9 @@
 
 | Fact | Value | Source |
 |---|---|---|
-| Toolchain | Arduino, esp32 core 2.0.14 (DabbleESP32 breaks above), DabbleESP32 library; STM32CubeIDE HAL | [Sheet], [Code] |
+| Toolchain | Arduino, esp32 core 2.0.14 (DabbleESP32 breaks above), DabbleESP32 1.5.1; STM32CubeIDE HAL | [Sheet], [Code] header comment |
 | Bluetooth name | `ESP32_Snake`; Dabble GamePad | [Code], [Report] §5.3.2 |
+| STM32 mode | Tested on the final hardware (January 2026) | author |
 | Modes | Drive (ESP32 drives cube) / Bluetooth-only (ESP32 relays 8 bytes over I2C, STM32 drives); chosen at boot in a 500 ms check; hot-plug forces `ESP.restart()` | [Code] |
 | SPI config | 4 MHz, MSB first, mode 0, 60 fps, pwmRes 8, minDuty 5 %, maxBodyDuty 50 % | [Code] (report text says 5 MHz) |
 | Timers | Dabble 2 ms, snake step 600 ms, food blink 150 ms, effect frame 250 ms, debug 3 s | [Code] |

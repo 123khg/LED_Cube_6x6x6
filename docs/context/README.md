@@ -24,6 +24,7 @@ Start here when writing more documentation, scripting a video, developing the pr
 | `[Drive]` | Build photos and videos | https://drive.google.com/drive/folders/1MhHdfYqvqGAS1z6fCQy--UKs2MNIxlIX |
 | `[Code]` | `LED_Cube_6x6x6.ino` (ESP32), `STM32F103C8T6/` (STM32CubeIDE) | repo |
 | `[Photo]` | `Materials/Chú thích LED Cube.png` (annotated build photo) | repo |
+| `author` | Answers from the project author in the documentation thread (16/12/2026) | — |
 | `[AI]` | Inference or general practice, not in the team's material | verify before publishing |
 
 ## Rules for future edits
