@@ -145,7 +145,7 @@ Các hình minh họa dưới đây (trích từ báo cáo) dùng khối 3 × 3 
 |---|---|
 | <img src="Materials/Cube-structure-01.png" width="300"/><br/>**1.** Pin → điện trở → LED. | <img src="Materials/Cube-structure-03.png" width="300"/><br/>**2.** Một tầng: mọi LED chung một chân; chân còn lại của mỗi LED có công tắc riêng. |
 | <img src="Materials/Cube-structure-06.png" width="300"/><br/>**3.** Một khối: mỗi **cột** đứng dùng chung một chân, mỗi **tầng** nằm ngang dùng chung chân kia. 9 + 3 = 12 công tắc điều khiển 27 LED. | <img src="Materials/Cube-structure-07.png" width="300"/><br/>**4.** Đóng 1 công tắc cột và 1 công tắc tầng: đúng 1 LED sáng. |
-| <img src="Materials/Cube-structure-08.png" width="300"/><br/>**5.** Thử bật cùng lúc 2 LED khác cột và khác tầng: 4 LED sáng. Đó là hiện tượng **bóng ma (ghosting)**. | <img src="Materials/Cube-structure-09.png" width="300"/><br/>**6.** Cách khắc phục: chỉ bật **một tầng mỗi lần**, thật nhanh (**quét LED**). Công tắc được thay bằng transistor và IC driver. |
+| <img src="Materials/Cube-structure-08.png" width="300"/><br/>**5.** Thử bật cùng lúc 2 LED khác cột và khác tầng: 4 LED sáng. Đó là hiện tượng **bóng ma (ghosting)**. | <img src="Materials/Cube-structure-09.png" width="300"/><br/>**6.** Cách khắc phục: chỉ bật **một tầng mỗi lần**, thật nhanh (**quét LED**), bằng công tắc điện tử. Hình vẽ dùng vi điều khiển và ULN2003; dự án này dùng driver MBI5026 và MOSFET IRF9Z24N. |
 
 Áp dụng vào thiết kế này:
 
@@ -308,7 +308,7 @@ flowchart TD
 
 ### Bước 3: Làm khung cố định LED
 
-Khung giữ 36 LED đúng lưới trong lúc hàn một tầng. Khung của nhóm ([bản vẽ](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf)) là tấm mica cắt laser **121.5 × 121.5 × 3 mm** với **6 × 6 lỗ, đường kính 5.05 mm, cách nhau 20.3 mm** (tâm tới tâm).
+Khung giữ 36 LED đúng lưới trong lúc hàn một tầng. Khung của nhóm ([bản vẽ](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf)) là tấm mica cắt laser **121.5 × 121.5 × 3 mm** với **6 × 6 lỗ, đường kính 5.05 mm, cách nhau 20.3 mm** (tâm tới tâm), tâm lỗ ngoài cùng cách mép 10 mm (10 + 5 × 20.3 + 10 = 121.5 mm).
 
 Cách nhóm chọn các con số (Sheet, task "Thiết kế khung cố định LED & đặt hàng"; báo cáo mục 5.2.1.6):
 
@@ -328,7 +328,7 @@ Nhóm hàn mạch trước (17–21/11/2025), hàn xong mạch mới bắt đầ
   <br/><em>Sơ đồ mạch hàn (25/01/2026). Bấm vào hình để xem kích thước đầy đủ.</em>
 </div>
 
-Sơ đồ được vẽ dạng PCB trên EasyEDA, nhưng nhóm **tự hàn tay trên board test 15 × 20 cm**, dùng bản vẽ làm sơ đồ hàn ([PNG 25/01/2026](Materials/PCB_LED-Cube-6x6x6-V1_2026-01-25.png), [PDF tỉ lệ 1:1, 17/11/2025](Materials/PCB_LED-Cube-6x6x6-V1_2025-11-17.pdf), [phần thay đổi](Materials/PCB%20change%202026-01-25.png)). Đường màu đỏ và xanh dương là đường đồng (mặt trên và mặt dưới), bạn làm bằng cách kéo thiếc hoặc dùng dây; các đường nối thẳng dài thì dùng dây có vỏ bọc.
+Sơ đồ được vẽ dạng PCB trên EasyEDA, nhưng nhóm **tự hàn tay trên board test 15 × 20 cm**, dùng bản vẽ làm sơ đồ hàn ([PNG 25/01/2026](Materials/PCB_LED-Cube-6x6x6-V1_2026-01-25.png), [PDF tỉ lệ 1:1, 17/11/2025](Materials/PCB_LED-Cube-6x6x6-V1_2025-11-17.pdf), [phần thay đổi](Materials/PCB%20change%202026-01-25.png)). Màu trong bản vẽ: đỏ = đường mạch mặt trên, xanh dương = đường mạch mặt dưới, làm trên board test bằng cách kéo thiếc hoặc dùng dây trần; các đường màu xanh lá và xanh nhạt (cyan) là những đường được nối bằng dây có vỏ bọc trên mạch thật. Lưới 6 × 6 điểm hàn bên phải là nơi hàn các cột của khối LED.
 
 1. Hàn **các IC dán lên đế chuyển** (3 × MBI5026, 1 × SN74LS07), rồi hàn hàng rào đực lên đế.
 2. Hàn **hàng rào cái** (ESP32 2 × 1x20, STM32 2 × 1x20, MBI5026 6 × 1x14, SN74LS07 2 × 1x7), điện trở, tụ (**tụ 4700 µF có cực tính**), 6 MOSFET kèm tản nhiệt, đầu XH 6 chân và các chân cấp nguồn +5V/GND.
@@ -436,8 +436,8 @@ Xem [lệnh debug qua Serial](#vi-serial) để biết mọi lệnh.
 | △ / ✕ | lên / xuống (trục Z) |
 | Start | bắt đầu game (và chơi lại sau khi thua) |
 | Select, giữ 3 giây | kết thúc game và chuyển sang hiệu ứng chờ |
-| ○, giữ 3 giây | bật/tắt in thông tin debug của game |
-| □, giữ 3 giây | bật/tắt in trạng thái nút Dabble |
+| ○, giữ 3 giây | bật/tắt in thông tin debug của game (chỉ khi dùng ESP32) |
+| □, giữ 3 giây | bật/tắt in trạng thái nút Dabble (chỉ khi dùng ESP32) |
 
 Luật chơi (theo Sheet và code):
 
@@ -750,7 +750,7 @@ The concept figures below (from the report) use a 3 × 3 × 3 cube; the same pri
 |---|---|
 | <img src="Materials/Cube-structure-01.png" width="300"/><br/>**1.** Battery → resistor → LED. | <img src="Materials/Cube-structure-03.png" width="300"/><br/>**2.** A layer: all LEDs share one leg; each other leg has its own switch. |
 | <img src="Materials/Cube-structure-06.png" width="300"/><br/>**3.** A cube: each vertical **column** shares one leg, each horizontal **layer** shares the other. 9 + 3 = 12 switches control 27 LEDs. | <img src="Materials/Cube-structure-07.png" width="300"/><br/>**4.** Close one column switch and one layer switch: exactly one LED lights. |
-| <img src="Materials/Cube-structure-08.png" width="300"/><br/>**5.** Try to light two LEDs in different columns and different layers at the same time: 4 LEDs light up. This is **ghosting**. | <img src="Materials/Cube-structure-09.png" width="300"/><br/>**6.** The fix: light **one layer at a time**, very fast (**multiplexing**). The switches become transistors and driver ICs. |
+| <img src="Materials/Cube-structure-08.png" width="300"/><br/>**5.** Try to light two LEDs in different columns and different layers at the same time: 4 LEDs light up. This is **ghosting**. | <img src="Materials/Cube-structure-09.png" width="300"/><br/>**6.** The fix: light **one layer at a time**, very fast (**multiplexing**), with electronic switches. The sketch uses a microcontroller and a ULN2003; this project uses MBI5026 drivers and IRF9Z24N MOSFETs. |
 
 Applied to this design:
 
@@ -913,7 +913,7 @@ flowchart TD
 
 ### Step 3: Make the LED jig
 
-The jig holds 36 LEDs on an exact grid while one layer is soldered. The team's jig ([drawing](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf)) is a **121.5 × 121.5 × 3 mm** laser-cut mica (acrylic) plate with **6 × 6 holes, Ø 5.05 mm, 20.3 mm apart** (centre to centre).
+The jig holds 36 LEDs on an exact grid while one layer is soldered. The team's jig ([drawing](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf)) is a **121.5 × 121.5 × 3 mm** laser-cut mica (acrylic) plate with **6 × 6 holes, Ø 5.05 mm, 20.3 mm apart** (centre to centre), the outer hole centres 10 mm from the edges (10 + 5 × 20.3 + 10 = 121.5 mm).
 
 How the team chose the numbers (Sheet, task "Thiết kế khung cố định LED & đặt hàng"; report §5.2.1.6):
 
@@ -933,7 +933,7 @@ The team soldered the board first (17–21/11/2025) and started the LED layers a
   <br/><em>Board layout (25/01/2026). Click to open it full size.</em>
 </div>
 
-The layout is drawn in EasyEDA as a PCB, but the team **built it by hand on a 15 × 20 cm perfboard**, using the drawing as a soldering map ([PNG, 25/01/2026](Materials/PCB_LED-Cube-6x6x6-V1_2026-01-25.png), [1:1 PDF, 17/11/2025](Materials/PCB_LED-Cube-6x6x6-V1_2025-11-17.pdf), [what changed](Materials/PCB%20change%202026-01-25.png)). Red and blue lines are copper traces (top and bottom), which you make with solder bridges or wire; long straight links are made with insulated jumper wires.
+The layout is drawn in EasyEDA as a PCB, but the team **built it by hand on a 15 × 20 cm perfboard**, using the drawing as a soldering map ([PNG, 25/01/2026](Materials/PCB_LED-Cube-6x6x6-V1_2026-01-25.png), [1:1 PDF, 17/11/2025](Materials/PCB_LED-Cube-6x6x6-V1_2025-11-17.pdf), [what changed](Materials/PCB%20change%202026-01-25.png)). Colours in the drawing: red = top-layer traces and blue = bottom-layer traces, made on perfboard with solder bridges or bare wire; green and light-blue (cyan) lines are links that were made with insulated jumper wires on the built board. The 6 × 6 pad grid on the right is where the cube's columns are soldered.
 
 1. Solder the **SMD chips onto their adapter boards** (3 × MBI5026, 1 × SN74LS07), then male headers onto the adapters.
 2. Solder the **female headers** (ESP32 2 × 1x20, STM32 2 × 1x20, MBI5026 6 × 1x14, SN74LS07 2 × 1x7), the resistors, capacitors (**the 4700 µF capacitors have a polarity**), the 6 MOSFETs with heatsinks, the 6-pin XH layer connector and the +5V/GND input headers.
@@ -1041,8 +1041,8 @@ The 6 directions are as seen by the player looking at the cube (report §5.3.2):
 | △ / ✕ | up / down (Z) |
 | Start | start a game (and start again after game over) |
 | Select, held 3 s | end the game and show the idle effects |
-| ○, held 3 s | turn game debug prints on/off |
-| □, held 3 s | turn Dabble button prints on/off |
+| ○, held 3 s | turn game debug prints on/off (ESP32-only mode) |
+| □, held 3 s | turn Dabble button prints on/off (ESP32-only mode) |
 
 Rules (from the Sheet and the code):
 
