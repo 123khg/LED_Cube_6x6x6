@@ -6,7 +6,7 @@
 - **URL:** https://drive.google.com/drive/folders/1MhHdfYqvqGAS1z6fCQy--UKs2MNIxlIX?usp=sharing
 - 40 files, no subfolders. Inventoried 2026-12-16.
 - File link pattern: `https://drive.google.com/file/d/<ID>/view`
-- Photo contents for the `IMG_*` files are **inferred from their camera timestamp** against the task timeline (the Drive connector returns no image content). Confirm by eye before embedding.
+- The team renamed the build photos on 16/12/2026 (listed under "Named files" with their repo copies in `Materials/build/`). Photo contents for the remaining `IMG_*` files are **inferred from their camera timestamp** against the task timeline (the Drive connector returns no image content). Confirm by eye before embedding.
 
 ## Named files
 | File | ID | Content |
@@ -16,6 +16,17 @@
 | ảnh mô tả LED Cube.jpg | 17o1cKqk5VUYApie77Ata9Wx7DD8IuWgA | Product photo; annotated version is `Materials/Chú thích LED Cube.png` |
 | ảnh pháo hoa.jpg | 164oGICA5p111YWcX-IRHvDYJnTJeVtXK | Fireworks end-game effect |
 | Ngày hội KHKT BK.jpg | 1QtqZyjWuJN9Vzgjf-sQMf-oxytfSzOM2 | Exhibit at BK Science & Engineering Day |
+| Hàn từng LED layer dùng tấm mica.jpg | 1hT5UftjdqiH6woDp7puUBsRPoDTYyReF | Soldering one layer in the mica jig (repo copy: `Materials/build/01-han-tung-tang-led.jpg`) |
+| Bắt đầu dựng các cột thép.jpg | 1A7L8JVpbh3U6K2LB3LYpepFBCi6V8zEA | Starting to raise the steel columns (repo copy: `Materials/build/02-bat-dau-dung-cot.jpg`) |
+| Đã dựng được một nửa cột thép.jpg | 1cwTKGMZXxQXPuXzOK-3h1vj8qjfJTfRs | Half of the columns raised (repo copy: `Materials/build/03-dung-nua-cot.jpg`) |
+| Chuẩn bị các tầng LED để hàn lên cột.jpg | 1NEpcXIKutHiezOISlCMz-UPnN7h52RB7 | Layers ready to be soldered onto the columns (repo copy: `Materials/build/04-chuan-bi-cac-tang.jpg`) |
+| Đã hàn được tầng LED 2 vào cột.jpg | 1EJhihrdm9S9VyydXrmkc4J9m-Q0btBcQ | Layer 2 soldered onto the columns (repo copy: `Materials/build/05-han-tang-2.jpg`) |
+| Đã hàn được 4 tầng LED.jpg | 1H6PdQp2H7zFHCaw7vo-APGWDFdjez_8_ | Four layers soldered (repo copy: `Materials/build/06-han-4-tang.jpg`) |
+| Đã hàn xong toàn bộ 6 tầng LED.jpg | 1J1pi11ZZg5Zmx2ZVzH5LXKOJJRKBFD_h | All six layers soldered (cube built off the board) (repo copy: `Materials/build/07-han-du-6-tang.jpg`) |
+| Suy ngẫm về cuộc sống sau khi hàn xong khối LED.jpg | 1PdpGJOhxIo8W9DbCWy7_NS_HVw-81AcE | After finishing the cube (light-hearted caption) (repo copy: `Materials/build/08-suy-ngam.jpg`) |
+| Khối LED sáng chói.jpg | 1ymnGshnMzMHiBrdBOXy8DSXjbkaUlQV9 | The whole cube lit (repo copy: `Materials/build/09-khoi-led-sang.jpg`) |
+| Hàn xong khối LED vào board.jpg | 1cy6A10qUrEAqiOp6DwNURitNwqidpT7s | Cube soldered onto the board (flipped and soldered column by column) (repo copy: `Materials/build/10-han-khoi-led-vao-board.jpg`) |
+| Mạch và khối LED hoàn chỉnh.jpg | 1qo1Tq_OQldo2MoSdONXPiSn52D-4rfWM | The finished board and cube (repo copy: `Materials/build/11-mach-va-khoi-led-hoan-chinh.jpg`) |
 
 ## Photos by date (stage inferred)
 | File | ID | Likely stage |
@@ -25,20 +36,9 @@
 | IMG_20251119_005150 | 1znbiH8Mj8xCOt7M2ND4EJvuYYL2vxevZ | Board soldering |
 | IMG_20251120_012729 | 1Ia1Y5uxjIBvYUpfiApmA3FcmXiPMauu5 | Board soldering |
 | IMG_20251120_012750 | 1GHIAc1_cXrAJlC6KB6ctbKHfFCCt2Rwu | Board soldering |
-| IMG_20251121_005440 | 1hT5UftjdqiH6woDp7puUBsRPoDTYyReF | Board nearly complete |
-| IMG_20251121_162414 | 1A7L8JVpbh3U6K2LB3LYpepFBCi6V8zEA | Finished board / first tests |
-| IMG_20251121_171651 | 1cwTKGMZXxQXPuXzOK-3h1vj8qjfJTfRs | Finished board |
-| IMG_20251121_183006 | 1NEpcXIKutHiezOISlCMz-UPnN7h52RB7 | Finished board |
 | IMG_20251208_005709 | 1MM1qnbC10cHZgW4dMAJCEa3qzzB4hOGy | Layer soldering in the mica jig |
-| IMG_20251210_153310 | 15Wqpypb7aFv1tUa47ZuqAvIVg4UjSVGh | Layer stacking |
-| IMG_20251210_163717 | 1EJhihrdm9S9VyydXrmkc4J9m-Q0btBcQ | Layer stacking |
-| IMG_20251210_202625 | 1H6PdQp2H7zFHCaw7vo-APGWDFdjez_8_ | Layer stacking |
-| IMG_20251210_220629 | 1PdpGJOhxIo8W9DbCWy7_NS_HVw-81AcE | Cube assembly |
-| IMG_20251210_233403 | 1J1pi11ZZg5Zmx2ZVzH5LXKOJJRKBFD_h | Cube on board / first light |
+| IMG_20251210_153310 | 15Wqpypb7aFv1tUa47ZuqAvIVg4UjSVGh | Layer soldering or cube building |
 | IMG_20251210_233433 | 1HbaLce62SMXpl9A-PDwsiF_bNRBC6b8b | Cube on board / first light |
-| IMG_20251210_234307 | 1ymnGshnMzMHiBrdBOXy8DSXjbkaUlQV9 | First light |
-| IMG_20251211_131706 | 1cy6A10qUrEAqiOp6DwNURitNwqidpT7s | Testing / debugging |
-| IMG_20251211_144414 | 1qo1Tq_OQldo2MoSdONXPiSn52D-4rfWM | Testing |
 | IMG_20251211_165441 | 1A6zvKbHGozRmHn-0TyOokMQ6gBLs99v4 | Testing |
 | IMG_20251211_191302 | 1j_FHNcAaUSXYdaLDCZis71XnMNwtl6V5 | Testing |
 | IMG_20251211_234156 | 1HNXN6CkSLDxM_SdX49zBevH2DPEGMjNm | Game testing |
@@ -74,9 +74,10 @@
 | Intro / hero | ảnh bìa.jpg, `Materials/Chú thích LED Cube.png` |
 | Parts & layout | IMG_20251117_202344 |
 | Control board soldering | IMG_20251118…20251121 series, VID_20251120_210227 |
-| Jig & layer soldering | IMG_20251208_005709, IMG_20251210_153310/163717, `Materials/khung-cố-định-led.pdf` |
-| Stacking layers | IMG_20251210_202625/220629/2334xx |
-| First light & testing | IMG_20251210_234307, IMG_20251211_*, VID_20251210_233636 |
+| Jig & layer soldering | `Materials/build/01`, IMG_20251208_005709, IMG_20251210_153310, `Materials/khung-cố-định-led.pdf` |
+| Building the cube (Step 5) | `Materials/build/02`–`09` |
+| Mounting the cube on the board (Step 6) | `Materials/build/10`, `11` |
+| First light & testing | IMG_20251211_*, VID_20251210_233636 |
 | Game / fireworks | ảnh pháo hoa.jpg, VID_20251212_000413, VID_20251212_173736 |
 | STM32 revision | IMG_20260125_154829, VID_20260124_* |
 | Showcase | Ngày hội KHKT BK.jpg |

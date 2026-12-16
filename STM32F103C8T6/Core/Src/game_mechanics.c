@@ -88,9 +88,9 @@ void initSnake(void) {
   if (snakeDir == DOWN)     coordIncrease.z = 1;
 
   for (int i = 1; i < bodySize; i++) {
-    snake[i].x = snake[i-1].x + i * coordIncrease.x;
-    snake[i].y = snake[i-1].y + i * coordIncrease.y;
-    snake[i].z = snake[i-1].z + i * coordIncrease.z;
+    snake[i].x = snake[0].x + i * coordIncrease.x;
+    snake[i].y = snake[0].y + i * coordIncrease.y;
+    snake[i].z = snake[0].z + i * coordIncrease.z;
   }
 }
 

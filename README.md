@@ -55,7 +55,7 @@
    - [Bước 2: Thiết kế mạch](#vi-step2)
    - [Bước 3: Làm khung cố định LED](#vi-step3)
    - [Bước 4: Hàn mạch điều khiển](#vi-step4)
-   - [Bước 5: Hàn và test 6 tầng LED](#vi-step5)
+   - [Bước 5: Hàn 6 tầng LED và dựng khối LED](#vi-step5)
    - [Bước 6: Ghép khối LED lên mạch](#vi-step6)
    - [Bước 7: Cài phần mềm và nạp code ESP32](#vi-step7)
    - [Bước 8: Cấp nguồn và chạy thử lần đầu](#vi-step8)
@@ -119,11 +119,32 @@ Dự án do nhóm L13-05 (4 sinh viên năm nhất) thực hiện cho môn _Nh�
 
 </div>
 
+### 💬 Đôi lời từ tác giả
+
+_Trích bài đăng của Nguyễn Phước Khang (nhóm trưởng) ngày 25/01/2026, có chỉnh sửa nhẹ._
+
+> Hành trình 4 tháng kể từ lúc bắt đầu lên ý tưởng vào tháng 10/2025 cuối cùng cũng khép lại :> Nhóm học được khá nhiều thứ, kỹ năng gì cũng bị đẩy đến giới hạn =))) Điện thì đụng đến nhiễu, crosstalk, đặc tuyến BJT, điều khiển MOSFET, tính toán tần số…; code thì C bare metal (quằn nhất), thuật toán băm SPI, "Temporal Distribution Linearization PWM" với quét LED :Đ
+>
+> Dự án được open-source cùng với Sheet quản lý dự án, tài liệu tham khảo và báo cáo, để mọi người có thể cùng học tập ^^.
+>
+> **Hướng phát triển** (nếu anh em thích thì cứ contribute nhé):
+>
+> - Làm 2 phiên bản board: linh kiện cắm và linh kiện dán.
+> - Chạy video, GIF.
+> - Chạy Bad Apple, chơi Minecraft, Doom =)))
+> - Mạch mới cho LED Cube RGB???
+> - Mạch 8×8×8 :0? (quá mệt để làm cái này, có thể bạn sẽ làm được :> Tụi mình chào đón những đóng góp thiết kế của bạn :D)
+> - Chuyển mạch từ EasyEDA sang KiCad để tiện đưa file thiết kế lên GitHub.
+
+Các gợi ý kỹ thuật cho những hướng này nằm ở mục [Mở rộng thiết kế](#vi-custom).
+
 <a id="vi-learning"></a>
 
 ## 🧭 Lộ trình học
 
 Tài liệu được sắp theo đúng trình tự làm dự án; cuối mỗi giai đoạn có một mốc để tự kiểm tra. Tất cả link đều lấy từ bảng "Knowledge" trong [Google Sheet][sheet-url], nơi nhóm ghi chú thêm cho từng tài liệu.
+
+<div align="center">
 
 | Giai đoạn           | Nội dung                                             | Tài liệu (từ Sheet)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Mốc kiểm tra                                                |
 | ------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -136,6 +157,8 @@ Tài liệu được sắp theo đúng trình tự làm dự án; cuối mỗi g
 | 6. STM32 (tùy chọn) | HAL, timer, SPI, I2C slave, debug                    | [Playlist cơ bản](https://www.youtube.com/playlist?list=PLVfOnriB1RjWT_fBzzqsrNaZRPnDgboNI), [Playlist nâng cao](https://www.youtube.com/playlist?list=PLtuqBdbsL-DvXMyzhGnODxjYmrH9v-PPY), [HAL GPIO](https://deepbluembedded.com/stm32-gpio-write-pin-digital-output-lab/), [Timer](https://www.youtube.com/watch?v=VfbW6nfG4kw), [Prescaler](https://www.youtube.com/watch?v=94gsG0nUDs4), [SPI trên STM32](https://www.youtube.com/watch?v=eFKeNPJq50g), [I2C trên ESP32](https://randomnerdtutorials.com/esp32-i2c-master-slave-arduino/), [STM32 làm I2C slave](https://controllerstech.com/stm32-as-i2c-slave-part-1/), [Live Expressions](https://www.youtube.com/watch?v=Nyml66k_Ppk) | STM32 điều khiển được khối LED ([Bước 10](#vi-step10))      |
 | 7. Nâng cao         | DMA, DAC, màn hình, KiCad                            | [DAC + DMA](https://www.youtube.com/watch?v=0N4ECamZw2k), [DMA kích bằng timer](https://www.youtube.com/watch?v=RQJkvEv-3dI), [LCD I2C](https://www.youtube.com/watch?v=g7d5VEQat3o), [OLED SSD1306](https://www.youtube.com/watch?v=z1Px6emHIeg), [KiCad](https://www.youtube.com/playlist?list=PLUOaI24LpvQPls1Ru_qECJrENwzD7XImd)                                                                                                                                                                                                                                                                                                                                                           | Xem [Mở rộng thiết kế](#vi-custom)                          |
 
+</div>
+
 <a id="vi-theory"></a>
 
 ## 💡 Nguyên lý LED Cube
@@ -147,7 +170,7 @@ Tài liệu được sắp theo đúng trình tự làm dự án; cuối mỗi g
 
 Các hình minh họa dưới đây (trích lại trong báo cáo) dùng khối 3 × 3 × 3; nguyên lý hoàn toàn tương tự với khối 6 × 6 × 6.
 
-<table>
+<table align="center">
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-01.png" width="300"/><br/><b>1.</b> Mạch cơ bản: pin, điện trở và LED.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-03.png" width="300"/><br/><b>2.</b> Một tầng: các LED nối chung một cực; cực còn lại của mỗi LED có công tắc riêng.</td></tr>
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-06.png" width="300"/><br/><b>3.</b> Một khối: các LED cùng một <b>cột</b> nối chung một cực, các LED cùng một <b>tầng</b> nối chung cực còn lại. Chỉ cần 9 + 3 = 12 công tắc cho 27 LED.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-07.png" width="300"/><br/><b>4.</b> Đóng 1 công tắc cột và 1 công tắc tầng thì chỉ có đúng 1 LED sáng.</td></tr>
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-08.png" width="300"/><br/><b>5.</b> Nếu bật cùng lúc 2 LED khác cột, khác tầng thì sẽ có 4 LED sáng. Đây là hiện tượng <b>bóng ma (ghosting)</b>.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-09.png" width="300"/><br/><b>6.</b> Cách khắc phục: tại mỗi thời điểm chỉ bật <b>một tầng</b> và chuyển tầng thật nhanh (<b>quét LED</b>) bằng công tắc điện tử. Hình minh họa dùng vi điều khiển và ULN2003; dự án này dùng driver MBI5026 và MOSFET IRF9Z24N.</td></tr>
@@ -172,16 +195,17 @@ Bạn không cần có kiến thức nền về điện tử hay lập trình. [
 ### Dụng cụ
 
 - Mỏ hàn (loại chỉnh nhiệt sẽ dễ hàn hơn), thiếc hàn sợi nhỏ (nhóm dùng 63/37, 0.3 mm), mỡ hàn, ống hút thiếc hoặc dây hút thiếc
-- Đồng hồ vạn năng có chế độ đo thông mạch (kêu bíp)
+- Đồng hồ vạn năng (đồng hồ VOM) có chế độ đo thông mạch (kêu bíp) và thang đo diode (`▷|`), dùng để kiểm tra mạch và từng LED
 - Nguồn 5 V. Theo báo cáo, dòng tối đa là **0.55 A** (ESP32 và các IC 0.12 A, khối LED tối đa 0.43 A); khi chạy thực tế đo được 0.14 A. Có thể cấp nguồn theo một trong các cách sau:
   - cổng USB-C của ESP32, cấp từ củ sạc điện thoại hoặc laptop
   - nguồn DC để bàn chỉnh về 5 V, nối vào cổng +5V/GND trên mạch (báo cáo dùng nguồn NICE-POWER 30 V/10 A)
   - cắm cả hai cùng lúc (tác giả đã thử, không gây hại)
 - Kìm cắt, kìm mỏ dẹt, thước
-- Pin (hoặc nguồn 5 V) và điện trở để kiểm tra LED và từng tầng (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** Với nguồn 5 V, dùng điện trở khoảng 150–220 Ω.
 - Khung cố định LED ([Bước 3](#vi-step3))
 
 ### Phần mềm
+
+<div align="center">
 
 | Phần mềm                                                                                     | Dùng để                              | Phiên bản nhóm dùng                                                          |
 | -------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
@@ -190,12 +214,16 @@ Bạn không cần có kiến thức nền về điện tử hay lập trình. [
 | Thư viện **DabbleESP32**                                                                     | Nhận tín hiệu tay cầm qua Bluetooth  | **1.5.1** (ghi ở đầu file code)                                              |
 | App **Dabble** của STEMpedia                                                                 | Tay cầm ảo trên điện thoại           | Google Play / App Store                                                      |
 | [EasyEDA](https://easyeda.com/)                                                              | Xem hoặc chỉnh sửa sơ đồ mạch và PCB | [dự án của nhóm][easyeda-url]                                                |
-| [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + mạch nạp ST-Link | Chỉ cần khi dùng STM32               | —                                                                            |
+| [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + mạch nạp ST-Link | Chỉ cần khi dùng STM32               | bản cũ 1.x (xem [Bước 10](#vi-step10))                                       |
 | Python 3 + numpy + matplotlib                                                                | Chỉ cần để chạy script vẽ đồ thị PWM | —                                                                            |
+
+</div>
 
 ### Danh sách linh kiện (BOM)
 
 Tổng chi phí phần cứng khoảng **631.000 đ (≈ 25 USD)**, mua ở Thegioiic, Icdayroi và Linhkienthuduc (TP.HCM). **Danh sách đầy đủ kèm link cửa hàng và giá nằm trong [Google Sheet][sheet-url]**; hãy mua theo danh sách đó, bảng dưới đây chỉ là bản tóm tắt.
+
+<div align="center">
 
 | Linh kiện                                                     | SL đã mua  | SL dùng | Ghi chú                                                                                         |
 | ------------------------------------------------------------- | ---------- | ------- | ----------------------------------------------------------------------------------------------- |
@@ -212,13 +240,15 @@ Tổng chi phí phần cứng khoảng **631.000 đ (≈ 25 USD)**, mua ở Theg
 | Tụ gốm 100 nF 50 V                                            | 50         | 9       | Tụ decoupling: mỗi IC một con (4), 3 con trên đường +5V, 2 con ở STM32                          |
 | Board test FR4 15 × 20 cm                                     | 1          | 1       | Tối thiểu 14 × 14 cm (xem Bước 2)                                                               |
 | Hàng rào cái 1×20, 1×14, 1×7, 1×3                             | 4, 6, 2, 6 |         | Mọi IC và board đều cắm qua hàng rào nên dễ thay khi hỏng                                       |
-| Hàng rào đực 1×40                                             | 4 + 4      |         | Hàn lên các đế chuyển                                                                           |
+| Hàng rào đực 1×40                                             | 4 + 4      |         | Hàn lên các đế chuyển và làm chân hàn cột trên board                                            |
 | Đầu XH2.54 6 chân + dây bus XH 6 sợi (20 cm)                  | 5 + 1      | 1 + 1   | Dây nối các tầng từ mạch lên khối LED                                                           |
 | Thanh trục thép 2 mm × 120 mm                                 | 42         | 42      | 36 cột + 6 tầng, giúp khối LED cứng cáp                                                         |
 | Dây điện 1 lõi                                                | 2          |         | Dây câu (jumper) trên mạch                                                                      |
 | Trụ đồng M3 12 mm + vít M3×4                                  | 4 + 10     |         | Làm chân đế cho mạch                                                                            |
 | Tấm mica 3 mm cắt laser                                       | 1          | 1       | [Bản vẽ](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf), 50.000 đ, đã gồm phí vận chuyển |
 | Thiếc hàn 63/37 0.3 mm + mỡ hàn                               | 1 + 1      |         |                                                                                                 |
+
+</div>
 
 Danh sách mua không gồm nguồn 5 V (nhóm có sẵn) và **board STM32** (chỉ cần cho [Bước 10](#vi-step10), không bắt buộc).
 
@@ -245,6 +275,8 @@ Nếu cần mẫu báo cáo, bản Word có thể chỉnh sửa nằm ở [`Mate
 
 **Tiến độ thực tế** (theo Sheet; tất cả đã hoàn thành):
 
+<div align="center">
+
 | Công việc                                         | Thời gian (2025) | Người làm                      |
 | ------------------------------------------------- | ---------------- | ------------------------------ |
 | Theo dõi tiến độ, ghép và test toàn bộ            | 06/10 – 15/12    | Phước Khang                    |
@@ -257,6 +289,8 @@ Nếu cần mẫu báo cáo, bản Word có thể chỉnh sửa nằm ở [`Mate
 | Hàn LED                                           | 28/10 – 10/12    | Cả nhóm                        |
 | Code đồ ăn / trạng thái game / pháo hoa cuối game | 01/11 – 14/12    | Nhất Huy, Gia Huy, Phước Khang |
 | Hàn mạch                                          | 17/11 – 21/11    | Cả nhóm                        |
+
+</div>
 
 Nhóm báo cáo tiến độ trên lớp mỗi thứ Ba và trong nhóm chat mỗi thứ Bảy.
 
@@ -287,6 +321,8 @@ flowchart TD
 
 **Lựa chọn thiết kế và thông số tính toán** (báo cáo mục 5.2 và phần tính toán trong Sheet):
 
+<div align="center">
+
 | Khối          | Lựa chọn                        | Lý do                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Driver cột    | **MBI5026GF** × 3               | Dòng không đổi giúp mọi LED sáng đều mà **không cần điện trở riêng cho từng LED**. Dòng ra của mỗi IC được thiết lập bằng một điện trở R-EXT: I = 15 × 1.26 V / R-EXT = 15 × 1.26 / 1200 Ω = **15.75 mA** mỗi LED. Ban đầu nhóm chọn TLC5940/5916 (có sẵn PWM) nhưng không mua được vì hết hàng.                                                                                                                                                                                                            |
@@ -296,7 +332,11 @@ flowchart TD
 | Nguồn         | 5 V                             | Theo báo cáo, ESP32 và các IC tiêu thụ 0.12 A, khối LED tối đa 0.43 A (mỗi thời điểm chỉ sáng 1 tầng), nên công suất tối đa là **5 V × 0.55 A = 2.75 W**. Khi chạy bình thường, nguồn hiển thị 5.0 V / 0.14 A. Hai tụ 4700 µF bù dòng tăng đột ngột khi chuyển tầng; mỗi IC có một tụ 100 nF đặt sát chân nguồn.                                                                                                                                                                                            |
 | Cơ khí        | Khoảng cách LED 20.3 mm         | 20.3 mm ≈ 8 bước lỗ trên board test (bước lỗ 2.54 mm). Khối LED rộng tối thiểu 124.34 mm, nên **board test cần tối thiểu 14 × 14 cm**.                                                                                                                                                                                                                                                                                                                                                                      |
 
+</div>
+
 **Sơ đồ chân** (theo code và sơ đồ ngày 25/01/2026):
+
+<div align="center">
 
 | Tín hiệu                                | Chân ESP32                          | Chân STM32                 | Nối tới                                                          |
 | --------------------------------------- | ----------------------------------- | -------------------------- | ---------------------------------------------------------------- |
@@ -308,16 +348,22 @@ flowchart TD
 | I2C SDA / SCL                           | IO21 / IO22                         | PB9 / PB8                  | Đường nối ESP32 ↔ STM32, kéo lên 3.3 V của ESP32 bằng 7.5 kΩ     |
 | Phát hiện STM32                         | IO4 (ngõ vào có điện trở kéo xuống) | Chân 3.3 V của board STM32 | IO4 ở mức CAO lúc khởi động nghĩa là có cắm STM32                |
 
+</div>
+
 **Đánh số cột.** 36 cột được đánh số theo lưới tọa độ (meshgrid) của người chơi trên mặt đáy khối LED: cột ở vị trí (x, y) có số thứ tự **6·y + x**, nghĩa là đếm hết 6 cột theo x (x = 0 … 5) rồi mới sang hàng y kế tiếp. Ba IC MBI5026 nối chuỗi MOSI → U2 → U3 → U4; U2 OUT0–15 điều khiển cột 0–15, U3 OUT0–15 điều khiển cột 16–31, U4 OUT0–3 điều khiển cột 32–35, còn U4 OUT4–15 để trống.
 
-| y \ x | 0 | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 1 | 2 | 3 | 4 | 5 |
-| 1 | 6 | 7 | 8 | 9 | 10 | 11 |
-| 2 | 12 | 13 | 14 | 15 | 16 | 17 |
-| 3 | 18 | 19 | 20 | 21 | 22 | 23 |
-| 4 | 24 | 25 | 26 | 27 | 28 | 29 |
-| 5 | 30 | 31 | 32 | 33 | 34 | 35 |
+<div align="center">
+
+| y \ x | 0   | 1   | 2   | 3   | 4   | 5   |
+| ----- | --- | --- | --- | --- | --- | --- |
+| 0     | 0   | 1   | 2   | 3   | 4   | 5   |
+| 1     | 6   | 7   | 8   | 9   | 10  | 11  |
+| 2     | 12  | 13  | 14  | 15  | 16  | 17  |
+| 3     | 18  | 19  | 20  | 21  | 22  | 23  |
+| 4     | 24  | 25  | 26  | 27  | 28  | 29  |
+| 5     | 30  | 31  | 32  | 33  | 34  | 35  |
+
+</div>
 
 Hệ trục x, y, z được mô tả ở [Bước 6](#vi-step6). Bảng nối dây chi tiết từng net nằm trong [schematic-and-pcb.md](docs/reference/schematic-and-pcb.md) (do AI tạo, bằng tiếng Anh; hãy đối chiếu với sơ đồ mạch).
 
@@ -351,13 +397,13 @@ Khi tự làm, hãy chọn cách nào dễ hàn hơn cho từng đường; chẳ
 
 Mạch thực tế sau khi hàn (ảnh cắt từ [video trên Google Drive][drive-url]):
 
-<table>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-tren.jpg"><img src="Materials/build/mach-han-mat-tren.jpg" width="360"/></a><br/><em>Mặt trên</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-duoi.jpg"><img src="Materials/build/mach-han-mat-duoi.jpg" width="360"/></a><br/><em>Mặt dưới</em></td></tr>
+<table align="center">
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-tren.jpg"><img src="Materials/build/mach-han-mat-tren.jpg" height="270"/></a><br/><em>Mặt trên</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-duoi.jpg"><img src="Materials/build/mach-han-mat-duoi.jpg" height="270"/></a><br/><em>Mặt dưới</em></td></tr>
 </table>
 
 1. Hàn **các IC dán lên đế chuyển** (3 × MBI5026, 1 × SN74LS07), rồi hàn hàng rào đực lên đế.
 2. Hàn **hàng rào cái** (ESP32 2 × 1x20, STM32 2 × 1x20, MBI5026 6 × 1x14, SN74LS07 2 × 1x7), điện trở, tụ (**tụ 4700 µF có cực tính**), 6 MOSFET kèm tản nhiệt, đầu XH 6 chân và cổng cấp nguồn +5V/GND.
-3. Chọn và đánh dấu **lưới 6 × 6 điểm hàn cột** trên board (cách nhau 20.3 mm, khớp với khung LED), rồi nối từng điểm tới ngõ ra MBI5026 tương ứng; đây là chỗ hàn 36 chân cathode của khối LED.
+3. Chọn và đánh dấu **lưới 6 × 6 điểm hàn cột** trên board (cách nhau 20.3 mm, khớp với khung LED), rồi nối từng điểm tới ngõ ra MBI5026 tương ứng. Hàn một chân hàng rào đực lên mỗi điểm; ở [Bước 6](#vi-step6), 36 cột thép của khối LED sẽ được hàn vào các chân này.
 4. Đi dây theo đúng sơ đồ nguyên lý. Chú thích trong code khuyên nối 2 ngõ vào không dùng của SN74LS07 (4A, 5A) xuống GND; mạch của nhóm để hở hai chân này vẫn chạy bình thường.
 5. **Trước khi cắm IC**, dùng đồng hồ vạn năng kiểm tra:
    - Giữa +5V và GND **không** được kêu bíp (không bị chập). **🤖** Nếu đã hàn tụ 4700 µF, đồng hồ có thể kêu bíp rất ngắn lúc tụ nạp; chỉ kêu liên tục mới là chập.
@@ -372,42 +418,45 @@ Mạch thực tế sau khi hàn (ảnh cắt từ [video trên Google Drive][dri
 
 <a id="vi-step5"></a>
 
-### Bước 5: Hàn và test 6 tầng LED
+### Bước 5: Hàn 6 tầng LED và dựng khối LED
 
-Quy tắc từ Sheet (task "Hàn LED 6x6x6"): ngay hàng thẳng lối, đúng cực +/− ở mọi LED, dùng khung để cố định LED, **chung anode** (common anode: các anode của một tầng hàn với nhau, các cathode tạo thành cột), **hàn xong 1 tầng phải dùng pin + điện trở để test sáng đèn**, và hàn thêm 1 thanh kim loại cứng vào mỗi tầng cho chắc. Nếu có thể, hãy xin thầy cô cho mượn phòng lab để hàn.
+Quy tắc khi hàn (dựa trên Sheet, task "Hàn LED 6x6x6"): ngay hàng thẳng lối, đúng cực +/− ở mọi LED, dùng khung để cố định LED, **chung anode** (common anode: các anode của một tầng hàn với nhau, các cathode tạo thành cột), **hàn xong 1 tầng phải dùng đồng hồ VOM kiểm tra cho từng LED sáng**, và hàn thêm 1 thanh kim loại cứng vào mỗi tầng cho chắc. Nếu có thể, hãy xin thầy cô cho mượn phòng lab để hàn.
 
-1. **🤖** Kiểm tra từng LED trước khi hàn, vì LED nằm sâu bên trong khối rất khó thay sau khi đã hàn xong.
+1. **🤖** Kiểm tra từng LED bằng đồng hồ VOM trước khi hàn (cách đo như ở mục 6), vì LED nằm sâu bên trong khối rất khó thay sau khi đã hàn xong.
 2. Cắm 36 LED vào khung, chân anode (chân dài) của mọi LED quay về cùng một phía. **🤖** Thông thường LED được cắm úp xuống (đầu LED nằm trong lỗ, chân hướng lên trên).
 3. Bẻ gập chân **anode (+, chân dài)** của mỗi LED 90° về cùng một hướng sao cho chạm anode của LED bên cạnh, rồi hàn nối thành hàng.
 4. Đặt một **thanh thép 2 mm** vuông góc với các hàng và hàn từng hàng vào thanh. Thanh này vừa nối chung 36 anode của tầng, vừa giúp tầng cứng cáp hơn.
 5. Giữ chân **cathode (−, chân ngắn)** của mọi LED thẳng đứng; các chân này sẽ tạo thành cột.
-6. **Kiểm tra tầng:** mắc pin nối tiếp với điện trở, chạm cực + vào thanh anode, rồi chạm cực − lần lượt vào từng chân cathode. Cả 36 LED đều phải sáng; LED nào không sáng thì sửa ngay.
+6. **Kiểm tra tầng:** chỉnh đồng hồ VOM sang thang đo diode (ký hiệu `▷|`), đặt que đỏ vào thanh anode của tầng và que đen lần lượt vào từng chân cathode. LED tốt sẽ sáng mờ và đồng hồ hiện điện áp thuận. Cả 36 LED đều phải sáng; LED nào không sáng thì sửa ngay.
 7. Gỡ tầng ra khỏi khung và lặp lại cho đủ 6 tầng, giữ mọi tầng cùng một hướng.
+8. Dựng **36 cột bằng thanh thép 2 mm** thẳng đứng, cách đều nhau 20.3 mm, đúng vị trí các cột trên board. Nhóm dùng nhiều kẹp cá sấu để giữ các cột đứng thẳng và đúng độ cao trong lúc hàn.
+9. Hàn lần lượt từng tầng vào cột, bắt đầu từ **tầng 0** (tầng sẽ nằm sát board): chân cathode của mỗi LED hàn vào thanh thép của cột tương ứng. **Khoảng cách giữa các tầng bằng khoảng cách ngang giữa các LED (20.3 mm)**, như đã tính ở Bước 3. **🤖** Có thể dùng vài khối kê cao đúng 20.3 mm để giữ các tầng cách đều nhau.
+10. Hàn xong tầng nào, dùng đồng hồ VOM kiểm tra lại tầng đó như ở mục 6 (que đỏ vào thanh anode của tầng, que đen lần lượt vào từng cột) rồi mới hàn tầng tiếp theo.
 
-<table>
+Quá trình dựng khối LED của nhóm:
+
+<table align="center">
   <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/01-han-tung-tang-led.jpg"><img src="Materials/build/01-han-tung-tang-led.jpg" width="360"/></a><br/><em>Hàn từng tầng LED trên tấm mica</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/02-bat-dau-dung-cot.jpg"><img src="Materials/build/02-bat-dau-dung-cot.jpg" width="360"/></a><br/><em>Bắt đầu dựng các cột thép</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/03-dung-nua-cot.jpg"><img src="Materials/build/03-dung-nua-cot.jpg" width="360"/></a><br/><em>Đã dựng được một nửa số cột</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/04-chuan-bi-cac-tang.jpg"><img src="Materials/build/04-chuan-bi-cac-tang.jpg" width="360"/></a><br/><em>Chuẩn bị các tầng LED để hàn lên cột</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/05-han-tang-2.jpg"><img src="Materials/build/05-han-tang-2.jpg" width="360"/></a><br/><em>Đã hàn tầng 2 vào cột</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/06-han-4-tang.jpg"><img src="Materials/build/06-han-4-tang.jpg" width="360"/></a><br/><em>Đã hàn được 4 tầng</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/07-han-du-6-tang.jpg"><img src="Materials/build/07-han-du-6-tang.jpg" width="360"/></a><br/><em>Đã hàn xong cả 6 tầng</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Suy ngẫm về cuộc sống sau khi hàn xong khối LED</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>Khối LED lộng lẫy :D</em></td></tr>
 </table>
+
+🎥 Video kiểm tra LED: [Test LED đau khổ](https://drive.google.com/file/d/1sAk_2KDfNUY4nnyhUHFmD5vaOp6n5g70/view)
 
 <a id="vi-step6"></a>
 
 ### Bước 6: Ghép khối LED lên mạch
 
-1. Dựng **36 cột bằng thanh thép 2 mm** trên các điểm hàn cột của mạch (hàn vào các chân hàng rào đực, xem [Bước 4](#vi-step4)).
-2. Hàn lần lượt từng tầng vào cột, bắt đầu từ **tầng 0 (dưới cùng)**: chân cathode của mỗi LED hàn vào thanh thép của cột tương ứng. **Khoảng cách giữa các tầng bằng khoảng cách ngang giữa các LED (20.3 mm)**, như đã tính ở Bước 3. **🤖** Có thể dùng vài khối kê cao đúng 20.3 mm để giữ các tầng cách đều nhau.
+1. Lật ngược cả khối LED và board lại, đặt board lên trên khối LED sao cho đầu mỗi cột thép thẳng hàng với chân hàng rào đực tương ứng trên board (xem [Bước 4](#vi-step4)).
+2. Hàn từ phía trên, lần lượt từng cột một vào chân hàng rào đực trên board.
 3. Hàn dây từ thanh anode của từng tầng vào dây XH 6 chân: **chân 1 = tầng 0 (dưới cùng) … chân 6 = tầng 5 (trên cùng)**.
-4. Ghép xong tầng nào, kiểm tra tầng đó rồi mới ghép tầng tiếp theo. Để kiểm tra, hãy nạp code trước ([Bước 7](#vi-step7)), cắm ESP32 vào mạch, nối dây anode của tầng vừa ghép vào đầu XH, rồi gõ `effect full` trong Serial Monitor ([Bước 8](#vi-step8)).
+4. Kiểm tra cả khối: nạp code trước ([Bước 7](#vi-step7)), cắm ESP32 vào mạch, cắm đầu XH vào board, rồi gõ `effect full` trong Serial Monitor ([Bước 8](#vi-step8)). Cả 216 LED phải sáng.
 
-Quá trình dựng khối LED của nhóm:
-
-<table>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/02-bat-dau-dung-cot.jpg"><img src="Materials/build/02-bat-dau-dung-cot.jpg" width="360"/></a><br/><em>Bắt đầu dựng các cột thép</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/03-dung-nua-cot.jpg"><img src="Materials/build/03-dung-nua-cot.jpg" width="360"/></a><br/><em>Đã dựng được một nửa số cột</em></td></tr>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/04-chuan-bi-cac-tang.jpg"><img src="Materials/build/04-chuan-bi-cac-tang.jpg" width="360"/></a><br/><em>Chuẩn bị các tầng LED để hàn lên cột</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/05-han-tang-2.jpg"><img src="Materials/build/05-han-tang-2.jpg" width="360"/></a><br/><em>Đã hàn tầng 2 vào cột</em></td></tr>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/06-han-4-tang.jpg"><img src="Materials/build/06-han-4-tang.jpg" width="360"/></a><br/><em>Đã hàn được 4 tầng</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/07-han-du-6-tang.jpg"><img src="Materials/build/07-han-du-6-tang.jpg" width="360"/></a><br/><em>Đã hàn xong cả 6 tầng</em></td></tr>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Suy ngẫm về cuộc sống sau khi hàn xong khối LED</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>Khối LED sáng toàn bộ</em></td></tr>
-  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>Khối LED đã hàn hoàn chỉnh lên board</em></td></tr>
+<table align="center">
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>Khối LED đã hàn hoàn chỉnh lên board</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/11-mach-va-khoi-led-hoan-chinh.jpg"><img src="Materials/build/11-mach-va-khoi-led-hoan-chinh.jpg" width="360"/></a><br/><em>Mạch và khối LED hoàn chỉnh</em></td></tr>
 </table>
-
-🎥 Video kiểm tra LED: [Test LED đau khổ](https://drive.google.com/file/d/1sAk_2KDfNUY4nnyhUHFmD5vaOp6n5g70/view)
 
 **Hệ trục tọa độ** dùng trong code (báo cáo mục 5.3.3.1): gốc (0, 0, 0) nằm ở **góc dưới bên phải, gần người chơi nhất**.
 
@@ -422,7 +471,7 @@ Quy tắc bàn tay phải (theo chú thích trong code): ngón cái = **Z** (t�
 1. **Tải code.** Chạy `git clone https://github.com/123khg/LED_Cube_6x6x6.git`, hoặc tải file ZIP trên GitHub (**Code → Download ZIP**) rồi giải nén. Nếu thư mục có tên `LED_Cube_6x6x6-main`, Arduino IDE sẽ hỏi có muốn chuyển sketch vào thư mục `LED_Cube_6x6x6` không; chọn đồng ý.
 2. **Cài Arduino IDE 2.x** từ [arduino.cc](https://www.arduino.cc/en/software).
 3. **Cài board package ESP32 bản 2.0.14.** Nếu Boards Manager chưa có ESP32, thêm link `https://espressif.github.io/arduino-esp32/package_esp32_index.json` vào **File → Preferences → Additional boards manager URLs**. Sau đó mở **Tools → Board → Boards Manager** → tìm `esp32` → ở mục **esp32 by Espressif Systems**, chọn phiên bản **2.0.14** trong danh sách → **Install**. Nếu máy đang dùng bản 3.x, chọn 2.0.14 rồi bấm **Install** để hạ phiên bản.
-   > ⚠️ Theo Sheet, DabbleESP32 không tương thích với board package ESP32 mới hơn 2.0.14. Nhóm đã phát triển và kiểm tra dự án trên bản 2.0.14.
+   > ⚠️ DabbleESP32 không tương thích với board package ESP32 mới hơn 2.0.14 (Sheet). Tác giả đã kiểm chứng: với bản 3.x, code không biên dịch và nạp được. Nhóm đã phát triển và kiểm tra dự án trên bản 2.0.14.
 4. **Cài thư viện Dabble.** **Sketch → Include Library → Manage Libraries** → tìm `DabbleESP32` → chọn phiên bản **1.5.1** → **Install** (báo cáo mục 5.3.2; phiên bản lấy từ chú thích đầu file `.ino`).
 5. **Mở** file `LED_Cube_6x6x6.ino`.
 6. **Chọn board.** **Tools → Board → esp32 → ESP32 Dev Module**.
@@ -447,12 +496,16 @@ Quy tắc bàn tay phải (theo chú thích trong code): ngón cái = **Z** (t�
 4. Lúc này khối LED vẫn tắt, đây là trạng thái bình thường: firmware chỉ bắt đầu hiển thị khi nhận lệnh Start từ điện thoại hoặc một lệnh qua Serial.
 5. Gửi lần lượt các lệnh sau từ Serial Monitor, mỗi lệnh một dòng:
 
+   <div align="center">
+
    | Lệnh            | Kết quả mong đợi                                                                                                                                                                                                                                                  |
    | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
    | `effect full`   | Cả 216 LED sáng. LED, cột hoặc tầng nào không sáng là có mối hàn lỗi ở đó.                                                                                                                                                                                        |
    | `effect corner` | Một khối lập phương lớn dần từ góc (0, 0, 0) rồi thu nhỏ về góc (5, 5, 5). Dùng để kiểm tra hướng đi dây: nếu đúng, khối nhỏ bắt đầu ở góc dưới bên phải, gần người chơi nhất (gốc tọa độ ở Bước 6); nếu bắt đầu ở góc khác, hãy kiểm tra lại thứ tự cột và tầng. |
    | `effect idle`   | Chạy lần lượt tất cả hiệu ứng                                                                                                                                                                                                                                     |
    | `restart`       | ESP32 khởi động lại, khối LED tắt                                                                                                                                                                                                                                 |
+
+   </div>
 
 Xem danh sách lệnh đầy đủ ở mục [Lệnh debug qua Serial](#vi-serial).
 
@@ -466,6 +519,8 @@ Xem danh sách lệnh đầy đủ ở mục [Lệnh debug qua Serial](#vi-seria
 
 Các hướng di chuyển được tính theo góc nhìn của người chơi đứng trước khối LED (báo cáo mục 5.3.2):
 
+<div align="center">
+
 | Nút                | Chức năng                                                     |
 | ------------------ | ------------------------------------------------------------- |
 | ↑ / ↓              | tới / lùi (trục X)                                            |
@@ -475,6 +530,8 @@ Các hướng di chuyển được tính theo góc nhìn của người chơi đ
 | Select, giữ 3 giây | kết thúc game và chuyển sang chạy hiệu ứng lúc chờ            |
 | ○, giữ 3 giây      | bật/tắt in thông tin debug của game (chỉ khi không cắm STM32) |
 | □, giữ 3 giây      | bật/tắt in trạng thái nút Dabble (chỉ khi không cắm STM32)    |
+
+</div>
 
 Luật chơi (theo Sheet và code):
 
@@ -504,6 +561,7 @@ Từ bản sửa đổi ngày 25/01/2026, có thể dùng **board STM32F103C8T6*
 > Sơ đồ mạch dùng footprint của board **LCKFB-DKX-STM32F103C8T6** (40 chân). Nếu dùng board khác, hãy đối chiếu sơ đồ chân trước khi cắm: **🤖** board "Blue Pill" cũng dùng chip STM32F103C8T6 nhưng thứ tự chân khác, nên không cắm thẳng vào hàng rào trên mạch được nếu không đi dây lại.
 
 1. Cài [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html).
+   > ⚠️ Nhóm dùng STM32CubeIDE **bản cũ 1.x** (file `.ioc` được tạo bằng STM32CubeMX 6.5.0). Các bản mới hơn thay đổi giao diện khá nhiều, nên các bước và tên menu trong hướng dẫn này có thể khác; nếu muốn làm theo y hệt, hãy tải một bản 1.x trong mục các phiên bản cũ trên trang của ST. **🤖** Từ bản 2.0, STM32CubeMX không còn tích hợp sẵn trong IDE, nên muốn chỉnh file `.ioc` phải cài STM32CubeMX riêng.
 2. **File → Import → General → Existing Projects into Workspace** → chọn thư mục [`STM32F103C8T6`](STM32F103C8T6) → **Finish**. Cấu hình chân nằm trong file `LED Cube STM32F103C8T6.ioc`.
 3. Nối **ST-Link** vào board STM32: **SWDIO (PA13), SWCLK (PA14), GND, 3.3 V**. Board ESP32 có sẵn chip USB-UART nên nạp code thẳng qua cổng USB được; board STM32 thì không, nên cần ST-Link hoặc mạch chuyển USB-UART (theo tài liệu tham khảo trong báo cáo). Các bước dưới đây dùng ST-Link. **🤖** Nên nạp code khi board STM32 còn ở ngoài mạch, lấy nguồn từ ST-Link.
 4. **Project → Build Project**, rồi **Run → Run** (hoặc **Run As → STM32 C/C++ Application**).
@@ -545,6 +603,8 @@ Xem chi tiết tại [firmware.md](docs/reference/firmware.md) (do AI tạo, b�
 
 Mở Serial Monitor ở **115200 baud**, chế độ xuống dòng **"New Line"**. Các từ trong một lệnh cách nhau bằng một dấu cách. Nếu chọn chế độ xuống dòng khác, một số lệnh sẽ không chạy.
 
+<div align="center">
+
 | Lệnh                                                                                  | Tác dụng                                                                                                        |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `effect full` / `normal` / `random` / `rain` / `frame` / `corner`                     | Chạy một hiệu ứng                                                                                               |
@@ -559,6 +619,8 @@ Mở Serial Monitor ở **115200 baud**, chế độ xuống dòng **"New Line"*
 | `debug <game\|dabble\|serial> <0\|1>`                                                 | Bật/tắt thông tin debug. ⚠️ `debug serial 0` sẽ tắt luôn chức năng nhận lệnh Serial cho đến khi khởi động lại.  |
 | `dabble <0\|1>`                                                                       | Dừng hoặc tiếp tục đọc nút từ điện thoại                                                                        |
 | `restart`                                                                             | Khởi động lại ESP32                                                                                             |
+
+</div>
 
 Khi có cắm STM32 (chế độ Bluetooth-only), các lệnh `fet`, `mbi` và `config` bị vô hiệu hóa vì khi đó STM32 điều khiển khối LED. Các lệnh `effect`, `game` và `w a s d q e` cũng không có tác dụng lên khối LED, vì ESP32 chỉ chuyển trạng thái nút sang STM32.
 
@@ -583,11 +645,13 @@ Khi có cắm STM32 (chế độ Bluetooth-only), các lệnh `fet`, `mbi` và `
 - Firmware ESP32 phải dùng board package 2.0.14 do giới hạn của thư viện DabbleESP32.
 - Trên mạch của nhóm, 2 ngõ vào không dùng của SN74LS07 (4A, 5A) đang để hở; chú thích trong code khuyên nối xuống GND.
 
+<div align="center">
+
 | Hiện tượng                                | Nguyên nhân thường gặp và cách sửa                                                                                                                                                          |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nạp code xong nhưng khối LED không sáng   | Đây là trạng thái bình thường. Bấm Start trên Dabble hoặc gửi `effect full` từ Serial Monitor.                                                                                              |
 | Cả một tầng không sáng                    | Mối hàn anode bị hở, hoặc dây tới đầu XH bị đứt. Kiểm tra điện áp cực G của MOSFET có xuống khoảng 0 V khi tầng đó được bật không (gõ `restart` rồi `fet <tầng> 0` để bật cố định tầng đó). |
-| Cả một cột không sáng                     | Mối hàn cathode giữa các tầng bị hở, hoặc ngõ ra MBI5026 không thông tới điểm hàn cột.                                                                                                      |
+| Cả một cột không sáng                     | Mối hàn cathode giữa các tầng bị hở, cột chưa hàn chắc vào chân hàng rào trên board, hoặc ngõ ra MBI5026 không thông tới điểm hàn cột.                                                      |
 | Có LED sáng mờ                            | Tầng được chuyển trước khi tắt hết LED (giữ đúng thứ tự trong `SPIOutput()`), hoặc điện trở kéo lên 2.4 kΩ làm sườn xung quá chậm so với tốc độ SPI; thử giảm tốc độ SPI.                   |
 | Sáng sai LED hoặc hình bị loạn            | Sai thứ tự bit (kiểm tra `SPIByteMapping()`), SN74LS07 chưa có nguồn, thiếu điện trở kéo lên, hoặc xung SPI quá nhanh.                                                                      |
 | Vừa cấp điện, tất cả các tầng đã sáng     | Thiếu điện trở kéo lên 7.5 kΩ ở cực G.                                                                                                                                                      |
@@ -597,6 +661,8 @@ Khi có cắm STM32 (chế độ Bluetooth-only), các lệnh `fet`, `mbi` và `
 | ESP32 tự khởi động lại liên tục           | STM32 bị cắm/rút khi đang có điện (code chủ động khởi động lại), hoặc chân IO4 tiếp xúc không tốt.                                                                                          |
 | Gõ lệnh Serial bị báo "Command not found" | Chọn chế độ xuống dòng **"New Line"** trong Serial Monitor.                                                                                                                                 |
 | Nhấp nháy hoặc độ sáng không đều          | Giảm `pwmRes`, tăng tốc độ SPI (miễn là không xuất hiện LED sáng mờ, xem dòng "Có LED sáng mờ"), hoặc chuyển phần quét LED vào ngắt timer (trên STM32).                                     |
+
+</div>
 
 <a id="vi-repo"></a>
 
@@ -618,6 +684,8 @@ LED_Cube_6x6x6/
 > [!WARNING]
 > Các ghi chú trong [`docs/reference/`](docs/reference) (tiếng Anh) **do AI tạo** để tra cứu nhanh và có thể có sai sót. Chỉ nên dùng chúng để định hướng; mọi con số cần đối chiếu với file gốc.
 
+<div align="center">
+
 | Ghi chú                                                                 | Tóm tắt nội dung                                        |
 | ----------------------------------------------------------------------- | ------------------------------------------------------- |
 | [report-summary.md](docs/reference/report-summary.md)                   | Báo cáo: phân tích, tính toán, lưu đồ, kết quả          |
@@ -628,6 +696,8 @@ LED_Cube_6x6x6/
 | [project-sheet.md](docs/reference/project-sheet.md)                     | Tóm tắt Google Sheet (Sheet gốc mới là nguồn chính xác) |
 | [drive-pictures.md](docs/reference/drive-pictures.md)                   | Ảnh và video trên Google Drive                          |
 | [firmware.md](docs/reference/firmware.md)                               | Bảng chân, quy trình quét, các chế độ, lệnh Serial      |
+
+</div>
 
 <a id="vi-resources"></a>
 
@@ -645,15 +715,19 @@ Tài liệu gốc do nhóm biên soạn (nguồn chính xác):
 
 Bạn được tự do sử dụng, sao chép, chỉnh sửa và phân phối lại dự án, kể cả cho mục đích thương mại, **với điều kiện ghi rõ nguồn**: tên nhóm tác giả (Trường Đại học Bách Khoa – ĐHQG TP.HCM: Nguyễn Phước Khang, Nguyễn Phúc Khang, Nguyễn Lưu Gia Huy, Nguyễn Nhất Huy) kèm đường dẫn tới repo này.
 
+<div align="center">
+
 | Thành phần                                                                                                     | Giấy phép                           |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | Mã nguồn (`LED_Cube_6x6x6.ino`, các file của nhóm trong `STM32F103C8T6/Core`, `pwm plotter.py`)                | [MIT](LICENSE.txt)                  |
 | Thiết kế phần cứng (sơ đồ nguyên lý, PCB, bản vẽ khung), tài liệu, báo cáo, hình và ảnh                        | [CC BY 4.0](LICENSE-CC-BY-4.0.txt)  |
 | Tài liệu của bên thứ ba: datasheet trong `Materials/` và driver HAL/CMSIS của ST trong `STM32F103C8T6/Drivers` | Theo giấy phép gốc của nhà sản xuất |
 
+</div>
+
 ### 📞 Liên hệ
 
-- [Nguyễn Phước Khang (Facebook)](https://facebook.com/KhgPh) - ([GitHub](https://github.com/123khg))
+- Nguyễn Phước Khang: [Facebook](https://facebook.com/KhgPh) · [GitHub](https://github.com/123khg)
 
 Repo: [https://github.com/123khg/LED_Cube_6x6x6](https://github.com/123khg/LED_Cube_6x6x6)
 
@@ -699,8 +773,8 @@ Nguồn tham khảo: phần giải thích cấu tạo khối LED dựa trên [wi
    - [Step 2: Circuit design](#en-step2)
    - [Step 3: Make the LED jig](#en-step3)
    - [Step 4: Build the control board](#en-step4)
-   - [Step 5: Solder and test the 6 layers](#en-step5)
-   - [Step 6: Stack the cube onto the board](#en-step6)
+   - [Step 5: Solder the 6 layers and build the cube](#en-step5)
+   - [Step 6: Mount the cube on the board](#en-step6)
    - [Step 7: Install the software and flash the ESP32](#en-step7)
    - [Step 8: First power-on test](#en-step8)
    - [Step 9: Play Snake](#en-step9)
@@ -763,11 +837,32 @@ The project was made by group L13-05 (four first-year students) for the course _
 
 </div>
 
+### 💬 A few words from the author
+
+_From a post by Nguyễn Phước Khang (team lead) on 25/01/2026, translated and lightly edited._
+
+> The four-month journey that started with an idea in October 2025 has finally come to an end :> We learned a lot, and every skill got pushed to its limit =))) On the electronics side: noise, crosstalk, BJT characteristics, MOSFET driving, frequency calculations and more. On the code side: bare-metal C (the hardest part), the SPI chopping algorithm, and "Temporal Distribution Linearization PWM" for LED scanning :D
+>
+> The project is open source together with the project-management Sheet, references and the report, so anyone can learn from it ^^.
+>
+> **Future ideas** (feel free to contribute :D):
+>
+> - Two board versions: through-hole and SMD.
+> - Play videos and GIFs.
+> - Run Bad Apple, Minecraft, Doom =)))
+> - A new board for an RGB LED cube???
+> - An 8×8×8 board :0? (too mentally drained to make this, maybe you could make one :> We welcome your design contributions :D)
+> - Convert the circuit from EasyEDA to KiCad so the design files can live on GitHub.
+
+Technical pointers for these ideas are in [Extending the design](#en-custom).
+
 <a id="en-learning"></a>
 
 ## 🧭 Learning path
 
 The resources are grouped into phases in build order, and each phase ends with a checkpoint. All links come from the "Knowledge" table of the team's [Google Sheet][sheet-url], which also carries the team's notes on each resource.
+
+<div align="center">
 
 | Phase                 | Topics                                                | Resources (from the Sheet)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Checkpoint                                                 |
 | --------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -780,6 +875,8 @@ The resources are grouped into phases in build order, and each phase ends with a
 | 6. STM32 (optional)   | HAL, timers, SPI, I2C slave, debugging                | [Beginner playlist](https://www.youtube.com/playlist?list=PLVfOnriB1RjWT_fBzzqsrNaZRPnDgboNI), [Advanced playlist](https://www.youtube.com/playlist?list=PLtuqBdbsL-DvXMyzhGnODxjYmrH9v-PPY), [HAL GPIO](https://deepbluembedded.com/stm32-gpio-write-pin-digital-output-lab/), [Timers](https://www.youtube.com/watch?v=VfbW6nfG4kw), [Prescaler](https://www.youtube.com/watch?v=94gsG0nUDs4), [STM32 SPI](https://www.youtube.com/watch?v=eFKeNPJq50g), [ESP32 I2C](https://randomnerdtutorials.com/esp32-i2c-master-slave-arduino/), [STM32 I2C slave](https://controllerstech.com/stm32-as-i2c-slave-part-1/), [Live Expressions](https://www.youtube.com/watch?v=Nyml66k_Ppk) | STM32 drives the cube ([Step 10](#en-step10))              |
 | 7. Go further         | DMA, DAC, displays, KiCad                             | [DAC + DMA](https://www.youtube.com/watch?v=0N4ECamZw2k), [Timer-triggered DMA](https://www.youtube.com/watch?v=RQJkvEv-3dI), [I2C LCD](https://www.youtube.com/watch?v=g7d5VEQat3o), [SSD1306 OLED](https://www.youtube.com/watch?v=z1Px6emHIeg), [KiCad](https://www.youtube.com/playlist?list=PLUOaI24LpvQPls1Ru_qECJrENwzD7XImd)                                                                                                                                                                                                                                                                                                                                                | See [Extending the design](#en-custom)                     |
 
+</div>
+
 <a id="en-theory"></a>
 
 ## 💡 How an LED cube works
@@ -791,7 +888,7 @@ The resources are grouped into phases in build order, and each phase ends with a
 
 The concept figures below (reproduced in the report) use a 3 × 3 × 3 cube; the same principle scales to 6 × 6 × 6.
 
-<table>
+<table align="center">
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-01.png" width="300"/><br/><b>1.</b> Battery → resistor → LED.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-03.png" width="300"/><br/><b>2.</b> A layer: all LEDs share one leg; each LED's other leg has its own switch.</td></tr>
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-06.png" width="300"/><br/><b>3.</b> A cube: each vertical <b>column</b> shares one leg, each horizontal <b>layer</b> shares the other. 9 + 3 = 12 switches control 27 LEDs.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-07.png" width="300"/><br/><b>4.</b> Close one column switch and one layer switch: exactly one LED lights.</td></tr>
   <tr><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-08.png" width="300"/><br/><b>5.</b> Try to light two LEDs in different columns and different layers at the same time: 4 LEDs light up. This is <b>ghosting</b>.</td><td align="center" valign="top" width="50%"><img src="Materials/Cube-structure-09.png" width="300"/><br/><b>6.</b> The fix: light <b>one layer at a time</b>, very fast (<b>multiplexing</b>), with electronic switches. The sketch uses a microcontroller and a ULN2003; this project uses MBI5026 drivers and IRF9Z24N MOSFETs.</td></tr>
@@ -816,16 +913,17 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 ### Tools
 
 - Soldering iron (temperature-controlled is easier), thin solder (the team used 63/37, 0.3 mm), flux, desoldering pump or wick
-- Multimeter with continuity (beep) mode
+- Multimeter with continuity (beep) and diode-test (`▷|`) modes, to check the board and every LED
 - A 5 V supply. The report gives a maximum draw of **0.55 A** (0.12 A for the electronics plus up to 0.43 A for the cube), and the whole board drew about 0.14 A in normal running. Any of these works:
   - the USB-C port of the ESP32, from a phone charger or a laptop
   - a bench supply set to 5 V on the board's +5V/GND terminals (the report used a NICE-POWER 30 V/10 A unit)
   - both at the same time, which the author confirmed is safe
 - Side cutters, flat pliers, ruler
-- A battery (or 5 V) and a resistor to test LEDs and layers (Sheet: "dùng pin + điện trở để test sáng đèn"). **🤖** With 5 V, use about 150–220 Ω.
 - The LED jig ([Step 3](#en-step3))
 
 ### Software
+
+<div align="center">
 
 | Software                                                                                          | Used for                                  | Version the team used                                                                 |
 | ------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -834,12 +932,16 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 | Library **DabbleESP32**                                                                           | Bluetooth gamepad                         | **1.5.1** (noted at the top of the code)                                              |
 | **Dabble** app by STEMpedia                                                                       | Phone gamepad                             | Google Play / App Store                                                               |
 | [EasyEDA](https://easyeda.com/)                                                                   | Opening or changing the schematic and PCB | [the team's project][easyeda-url]                                                     |
-| [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + an ST-Link programmer | Only for the STM32 option                 | —                                                                                     |
+| [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) + an ST-Link programmer | Only for the STM32 option                 | an older 1.x release (see [Step 10](#en-step10))                                      |
 | Python 3 + numpy + matplotlib                                                                     | Only to run the PWM plotter               | —                                                                                     |
+
+</div>
 
 ### Bill of materials
 
 The hardware cost about **631,000 VND (≈ 25 USD)** from Thegioiic, Icdayroi and Linhkienthuduc (Ho Chi Minh City). **The full purchase list, with shop links and prices, is in the [Google Sheet][sheet-url]**: use it as your shopping list. The table below is a summary.
+
+<div align="center">
 
 | Part                                                                  | Qty bought | Used  | Note                                                                                           |
 | --------------------------------------------------------------------- | ---------- | ----- | ---------------------------------------------------------------------------------------------- |
@@ -856,13 +958,15 @@ The hardware cost about **631,000 VND (≈ 25 USD)** from Thegioiic, Icdayroi an
 | Ceramic capacitor 100 nF 50 V                                         | 50         | 9     | Decoupling: one next to each of the 4 ICs, 3 on the +5V rail, 2 at the STM32                   |
 | FR4 perfboard 15 × 20 cm                                              | 1          | 1     | Must be at least 14 × 14 cm (see Step 2)                                                       |
 | Female headers 1×20, 1×14, 1×7, 1×3                                   | 4, 6, 2, 6 |       | All ICs and boards are socketed, so a faulty part can be swapped                               |
-| Male headers 1×40                                                     | 4 + 4      |       | For the adapters                                                                               |
+| Male headers 1×40                                                     | 4 + 4      |       | For the adapters, and single pins for the columns on the board                                 |
 | XH2.54 6-pin connector + 6-wire XH cable (20 cm)                      | 5 + 1      | 1 + 1 | Layer wires from the board to the cube                                                         |
 | Steel rod 2 mm × 120 mm                                               | 42         | 42    | 36 columns + 6 layers, to make the cube rigid                                                  |
 | Solid-core wire                                                       | 2          |       | Jumper wires on the board                                                                      |
 | M3 brass standoffs 12 mm + M3×4 screws                                | 4 + 10     |       | Board feet                                                                                     |
 | Acrylic (mica) jig plate, 3 mm, laser cut                             | 1          | 1     | [Drawing](Materials/khung-c%E1%BB%91-%C4%91%E1%BB%8Bnh-led.pdf), 50,000 VND including shipping |
 | Solder 63/37 0.3 mm + flux                                            | 1 + 1      |       |                                                                                                |
+
+</div>
 
 Not in the purchase list: the 5 V bench supply (already owned) and the **STM32 core board**, which is only needed for the optional [Step 10](#en-step10).
 
@@ -889,6 +993,8 @@ The editable report is in [`Materials/BÁO CÁO_NMvKT_L13_05.docx`](Materials/B%
 
 **Actual schedule** (from the Sheet; all tasks finished):
 
+<div align="center">
+
 | Task                                        | Dates (2025)  | Who                            |
 | ------------------------------------------- | ------------- | ------------------------------ |
 | Keep track of progress, integrate and test  | 06/10 – 15/12 | Phước Khang                    |
@@ -901,6 +1007,8 @@ The editable report is in [`Materials/BÁO CÁO_NMvKT_L13_05.docx`](Materials/B%
 | Solder the LEDs                             | 28/10 – 10/12 | Everyone                       |
 | Food code / game state / end-game fireworks | 01/11 – 14/12 | Nhất Huy, Gia Huy, Phước Khang |
 | Solder the control board                    | 17/11 – 21/11 | Everyone                       |
+
+</div>
 
 The team reported progress in class every Tuesday and in the group chat every Saturday.
 
@@ -931,6 +1039,8 @@ flowchart TD
 
 **Design decisions and the numbers behind them** (report §5.2 and the Sheet's calculations):
 
+<div align="center">
+
 | Block         | Choice                              | Why                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Column driver | **MBI5026GF** × 3                   | Constant current, so every LED is equally bright and **no LED resistors are needed**. One R-EXT resistor per chip sets the current: I = 15 × 1.26 V / R-EXT = 15 × 1.26 / 1200 Ω = **15.75 mA** per LED. The TLC5940/5916 (which have built-in PWM) were the first choice but were out of stock.                                                                                                                                           |
@@ -940,7 +1050,11 @@ flowchart TD
 | Power         | 5 V                                 | The report gives 0.12 A for the ESP32 and ICs plus up to 0.43 A for the cube (only one layer is lit at a time), so **5 V × 0.55 A = 2.75 W** maximum. The bench supply showed 5.0 V / 0.14 A in normal running. Two 4700 µF capacitors absorb the current steps when layers switch, and there is a 100 nF capacitor next to each IC.                                                                                                       |
 | Mechanics     | 20.3 mm LED pitch                   | 20.3 mm ≈ 8 perfboard holes (2.54 mm each). Minimum cube footprint 124.34 mm → **perfboard at least 14 × 14 cm**.                                                                                                                                                                                                                                                                                                                          |
 
+</div>
+
 **Pin map** (from the code and the 25/01/2026 schematic):
+
+<div align="center">
 
 | Signal                         | ESP32 pin                          | STM32 pin               | Goes to                                                         |
 | ------------------------------ | ---------------------------------- | ----------------------- | --------------------------------------------------------------- |
@@ -952,16 +1066,22 @@ flowchart TD
 | I2C SDA / SCL                  | IO21 / IO22                        | PB9 / PB8               | ESP32 ↔ STM32 link, 7.5 kΩ pull-ups to the ESP32's 3.3 V        |
 | STM32 detect                   | IO4 (input with pull-down)         | STM32 board's 3.3 V pin | If IO4 reads HIGH at boot, an STM32 is present                  |
 
+</div>
+
 **Column numbering.** The 36 columns are numbered on the player's coordinate grid (a meshgrid) across the bottom of the cube: the column at (x, y) is number **6·y + x**, so you count the 6 columns along x (x = 0 … 5) before moving to the next y row. The three MBI5026 are chained MOSI → U2 → U3 → U4; U2 OUT0–15 drive columns 0–15, U3 OUT0–15 drive columns 16–31, U4 OUT0–3 drive columns 32–35, and U4 OUT4–15 are unused.
 
-| y \ x | 0 | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 1 | 2 | 3 | 4 | 5 |
-| 1 | 6 | 7 | 8 | 9 | 10 | 11 |
-| 2 | 12 | 13 | 14 | 15 | 16 | 17 |
-| 3 | 18 | 19 | 20 | 21 | 22 | 23 |
-| 4 | 24 | 25 | 26 | 27 | 28 | 29 |
-| 5 | 30 | 31 | 32 | 33 | 34 | 35 |
+<div align="center">
+
+| y \ x | 0   | 1   | 2   | 3   | 4   | 5   |
+| ----- | --- | --- | --- | --- | --- | --- |
+| 0     | 0   | 1   | 2   | 3   | 4   | 5   |
+| 1     | 6   | 7   | 8   | 9   | 10  | 11  |
+| 2     | 12  | 13  | 14  | 15  | 16  | 17  |
+| 3     | 18  | 19  | 20  | 21  | 22  | 23  |
+| 4     | 24  | 25  | 26  | 27  | 28  | 29  |
+| 5     | 30  | 31  | 32  | 33  | 34  | 35  |
+
+</div>
 
 The x, y, z axes are described in [Step 6](#en-step6). The full net-by-net table is in [schematic-and-pcb.md](docs/reference/schematic-and-pcb.md) (AI-generated, check it against the schematic).
 
@@ -993,13 +1113,13 @@ The layout is drawn in EasyEDA as a PCB, but the team **built it by hand on a 15
 
 The finished board (frames from the [video on Google Drive][drive-url]):
 
-<table>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-tren.jpg"><img src="Materials/build/mach-han-mat-tren.jpg" width="360"/></a><br/><em>Top side</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-duoi.jpg"><img src="Materials/build/mach-han-mat-duoi.jpg" width="360"/></a><br/><em>Bottom side</em></td></tr>
+<table align="center">
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-tren.jpg"><img src="Materials/build/mach-han-mat-tren.jpg" height="270"/></a><br/><em>Top side</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/mach-han-mat-duoi.jpg"><img src="Materials/build/mach-han-mat-duoi.jpg" height="270"/></a><br/><em>Bottom side</em></td></tr>
 </table>
 
 1. Solder the **SMD chips onto their adapter boards** (3 × MBI5026, 1 × SN74LS07), then male headers onto the adapters.
 2. Solder the **female headers** (ESP32 2 × 1x20, STM32 2 × 1x20, MBI5026 6 × 1x14, SN74LS07 2 × 1x7), the resistors, capacitors (**the 4700 µF capacitors are polarised**), the 6 MOSFETs with heatsinks, the 6-pin XH layer connector and the +5V/GND input headers.
-3. Lay out the **6 × 6 grid of column pads** on the board (20.3 mm pitch, the same as the jig) and wire each pad to its MBI5026 output; the cube's 36 cathode legs will be soldered there.
+3. Lay out the **6 × 6 grid of column pads** on the board (20.3 mm pitch, the same as the jig) and wire each pad to its MBI5026 output. Solder a single male header pin onto each pad; in [Step 6](#en-step6) the cube's 36 steel columns are soldered onto these pins.
 4. Make the traces and jumpers by following the schematic. The code warns that the unused SN74LS07 inputs (4A, 5A) should be tied to GND, although the team's board worked with them floating.
 5. **Before inserting any chip**, use the multimeter:
    - +5V and GND must **not** beep (no short). **🤖** With the 4700 µF capacitors fitted, a very short beep while they charge is normal; a continuous beep means a short.
@@ -1014,42 +1134,45 @@ The finished board (frames from the [video on Google Drive][drive-url]):
 
 <a id="en-step5"></a>
 
-### Step 5: Solder and test the 6 layers
+### Step 5: Solder the 6 layers and build the cube
 
-Rules from the Sheet (task "Hàn LED 6x6x6"): straight rows, correct +/− polarity everywhere, use a jig, **common anode** (the anodes of one layer are soldered together, the cathodes become the columns), **test every layer with a battery + resistor after soldering it**, and solder one stiff rod into each layer for strength. If you can, ask your lecturer for access to a soldering lab.
+Soldering rules (based on the Sheet, task "Hàn LED 6x6x6"): straight rows, correct +/− polarity everywhere, use a jig, **common anode** (the anodes of one layer are soldered together, the cathodes become the columns), **test every LED of a layer with a multimeter as soon as the layer is soldered**, and solder one stiff rod into each layer for strength. If you can, ask your lecturer for access to a soldering lab.
 
-1. **🤖** Test every LED before soldering. An LED inside a finished cube is difficult to replace.
+1. **🤖** Test every LED with the multimeter before soldering (same method as item 6). An LED inside a finished cube is difficult to replace.
 2. Put 36 LEDs in the jig with every anode (long leg) pointing the same way. **🤖** Most builders put them in upside down (head in the hole, legs up).
 3. Bend each **anode (+, the long leg)** 90° in the same direction so it touches the next LED's anode, and solder them into rows.
 4. Lay a **2 mm steel rod** across the rows and solder every row to it. It joins all 36 anodes of the layer and makes the layer stiff.
 5. Leave every **cathode (−, the short leg)** straight. These become the columns.
-6. **Test the layer:** with the battery in series with a resistor, touch + to the anode rod and − to each cathode in turn. All 36 LEDs must light. Fix any problem now.
+6. **Test the layer:** set the multimeter to diode-test mode (the `▷|` symbol), put the red probe on the layer's anode rod and the black probe on each cathode leg in turn. A good LED glows faintly and the meter shows its forward voltage. All 36 LEDs must light. Fix any problem now.
 7. Take the layer out and repeat until you have 6. Keep all layers in the same orientation.
-
-<table>
-  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/01-han-tung-tang-led.jpg"><img src="Materials/build/01-han-tung-tang-led.jpg" width="360"/></a><br/><em>Soldering one layer in the acrylic jig</em></td></tr>
-</table>
-
-<a id="en-step6"></a>
-
-### Step 6: Stack the cube onto the board
-
-1. Raise **36 columns made of 2 mm steel rod** on the board's column pads (soldered onto the single header pins, see [Step 4](#en-step4)).
-2. Solder the layers onto the columns one by one, starting with **layer 0 (bottom)**: each LED's cathode leg is soldered to its column rod. **The vertical spacing equals the horizontal spacing (20.3 mm)**, as planned in Step 3. **🤖** A few spacer blocks of that height help keep it even.
-3. Solder one wire from each layer's anode rod to the XH 6-pin cable: **pin 1 = layer 0 (bottom) … pin 6 = layer 5 (top)**.
-4. After each layer, test it before adding the next one. To test, flash the firmware first ([Step 7](#en-step7)), plug the ESP32 into the board, connect the new layer's anode wire to the XH connector, then type `effect full` in the Serial Monitor ([Step 8](#en-step8)).
+8. Raise **36 columns made of 2 mm steel rod**, upright and 20.3 mm apart, matching the column positions on the board. The team held the columns upright and at the right height with a set of alligator clips while soldering.
+9. Solder the layers onto the columns one by one, starting with **layer 0** (the layer that will sit next to the board): each LED's cathode leg is soldered to its column rod. **The vertical spacing equals the horizontal spacing (20.3 mm)**, as planned in Step 3. **🤖** A few spacer blocks of that height help keep it even.
+10. After each layer, test it again with the multimeter as in item 6 (red probe on the layer's anode rod, black probe on each column in turn) before adding the next one.
 
 How the team built the cube:
 
-<table>
+<table align="center">
+  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/01-han-tung-tang-led.jpg"><img src="Materials/build/01-han-tung-tang-led.jpg" width="360"/></a><br/><em>Soldering one layer in the acrylic jig</em></td></tr>
   <tr><td align="center" valign="top" width="50%"><a href="Materials/build/02-bat-dau-dung-cot.jpg"><img src="Materials/build/02-bat-dau-dung-cot.jpg" width="360"/></a><br/><em>Starting to raise the steel columns</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/03-dung-nua-cot.jpg"><img src="Materials/build/03-dung-nua-cot.jpg" width="360"/></a><br/><em>Half of the columns in place</em></td></tr>
   <tr><td align="center" valign="top" width="50%"><a href="Materials/build/04-chuan-bi-cac-tang.jpg"><img src="Materials/build/04-chuan-bi-cac-tang.jpg" width="360"/></a><br/><em>Layers ready to be soldered onto the columns</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/05-han-tang-2.jpg"><img src="Materials/build/05-han-tang-2.jpg" width="360"/></a><br/><em>Layer 2 soldered onto the columns</em></td></tr>
   <tr><td align="center" valign="top" width="50%"><a href="Materials/build/06-han-4-tang.jpg"><img src="Materials/build/06-han-4-tang.jpg" width="360"/></a><br/><em>Four layers done</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/07-han-du-6-tang.jpg"><img src="Materials/build/07-han-du-6-tang.jpg" width="360"/></a><br/><em>All six layers done</em></td></tr>
-  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Contemplating life after finishing the cube</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>The whole cube lit</em></td></tr>
-  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>The finished cube soldered onto the board</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Contemplating life after finishing the cube</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>The cube is magnificent :D</em></td></tr>
 </table>
 
 🎥 LED test video: ["Test LED đau khổ"](https://drive.google.com/file/d/1sAk_2KDfNUY4nnyhUHFmD5vaOp6n5g70/view)
+
+<a id="en-step6"></a>
+
+### Step 6: Mount the cube on the board
+
+1. Turn both the cube and the board upside down and place the board on top of the cube, so the end of each steel column lines up with its single header pin on the board (see [Step 4](#en-step4)).
+2. Solder from above, one column at a time, onto the header pins on the board.
+3. Solder one wire from each layer's anode rod to the XH 6-pin cable: **pin 1 = layer 0 (bottom) … pin 6 = layer 5 (top)**.
+4. Test the whole cube: flash the firmware first ([Step 7](#en-step7)), plug the ESP32 into the board, plug the XH connector into the board, then type `effect full` in the Serial Monitor ([Step 8](#en-step8)). All 216 LEDs must light.
+
+<table align="center">
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>The finished cube soldered onto the board</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/11-mach-va-khoi-led-hoan-chinh.jpg"><img src="Materials/build/11-mach-va-khoi-led-hoan-chinh.jpg" width="360"/></a><br/><em>The finished board and cube</em></td></tr>
+</table>
 
 **Coordinate system** used by the code (report §5.3.3.1): the origin (0, 0, 0) is the **bottom-right corner closest to the player**.
 
@@ -1064,7 +1187,7 @@ Right-hand rule (from the comment in the code): thumb = **Z** (layer, bottom →
 1. **Get the code.** Either `git clone https://github.com/123khg/LED_Cube_6x6x6.git`, or download the ZIP from GitHub (**Code → Download ZIP**) and unzip it. If the folder is named `LED_Cube_6x6x6-main`, Arduino IDE will offer to move the sketch into a folder named `LED_Cube_6x6x6`: accept.
 2. **Install Arduino IDE 2.x** from [arduino.cc](https://www.arduino.cc/en/software).
 3. **Install the ESP32 board package, version 2.0.14.** If Arduino IDE doesn't list it, first add `https://espressif.github.io/arduino-esp32/package_esp32_index.json` under **File → Preferences → Additional boards manager URLs**. Then open **Tools → Board → Boards Manager** → search `esp32` → in **esp32 by Espressif Systems**, pick version **2.0.14** from the drop-down → **Install**. If you already have 3.x installed, pick 2.0.14 and install it to downgrade.
-   > ⚠️ The Sheet notes that DabbleESP32 breaks with ESP32 core versions above 2.0.14. 2.0.14 is the version this project was built and tested with.
+   > ⚠️ DabbleESP32 breaks with ESP32 core versions above 2.0.14 (Sheet). The author confirmed it: with 3.x the code does not compile or upload. 2.0.14 is the version this project was built and tested with.
 4. **Install the Dabble library.** **Sketch → Include Library → Manage Libraries** → search `DabbleESP32` → pick version **1.5.1** → **Install** (report §5.3.2; version from the comment at the top of the `.ino`).
 5. **Open** `LED_Cube_6x6x6.ino`.
 6. **Choose the board.** **Tools → Board → esp32 → ESP32 Dev Module**.
@@ -1089,12 +1212,16 @@ Right-hand rule (from the comment in the code): thumb = **Z** (layer, bottom →
 4. The cube stays dark at this point. This is expected: the firmware draws nothing until it receives Start (from the phone) or a serial command.
 5. Send the following commands from the Serial Monitor, one per line:
 
+   <div align="center">
+
    | Command         | Expected result                                                                                                                                                                                                                                                                             |
    | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
    | `effect full`   | All 216 LEDs on. A dark LED, column or layer shows where a joint is broken.                                                                                                                                                                                                                 |
    | `effect corner` | A cube that grows from the corner (0, 0, 0) and shrinks into (5, 5, 5). This checks the orientation of your wiring: if it is right, the small cube starts at the bottom-right corner nearest the player (the origin in Step 6); if it starts elsewhere, recheck the column and layer order. |
    | `effect idle`   | All idle effects in a loop                                                                                                                                                                                                                                                                  |
    | `restart`       | The ESP32 reboots and the cube goes dark again                                                                                                                                                                                                                                              |
+
+   </div>
 
 See the [serial debug console](#en-serial) for every command.
 
@@ -1108,6 +1235,8 @@ See the [serial debug console](#en-serial) for every command.
 
 The 6 directions are as seen by the player looking at the cube (report §5.3.2):
 
+<div align="center">
+
 | Button           | Action                                             |
 | ---------------- | -------------------------------------------------- |
 | ↑ / ↓            | forward / backward (X)                             |
@@ -1117,6 +1246,8 @@ The 6 directions are as seen by the player looking at the cube (report §5.3.2):
 | Select, held 3 s | end the game and show the idle effects             |
 | ○, held 3 s      | turn game debug prints on/off (ESP32-only mode)    |
 | □, held 3 s      | turn Dabble button prints on/off (ESP32-only mode) |
+
+</div>
 
 Rules (from the Sheet and the code):
 
@@ -1194,6 +1325,7 @@ In the 25/01/2026 revision an **STM32F103C8T6 core board** can drive the cube wh
 > The footprint in the schematic is the **LCKFB-DKX-STM32F103C8T6** core board (40 pins). Check its pinout against the schematic before using another board: **🤖** a "Blue Pill" also uses the STM32F103C8T6 but its pins are in a different order, so it won't fit the same headers without rewiring.
 
 1. Install [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html).
+   > ⚠️ The team used an **older 1.x release** of STM32CubeIDE (the `.ioc` file was created with STM32CubeMX 6.5.0). Newer releases changed the interface a lot, so the steps and menu names here may differ; to follow them exactly, download a 1.x release from the previous-versions section of ST's page. **🤖** Since 2.0, STM32CubeMX is no longer built into the IDE, so editing the `.ioc` file needs a separate STM32CubeMX install.
 2. **File → Import → General → Existing Projects into Workspace** → select the [`STM32F103C8T6`](STM32F103C8T6) folder → **Finish**. The pin setup is in `LED Cube STM32F103C8T6.ioc`.
 3. Connect an **ST-Link** to the STM32 board: **SWDIO (PA13), SWCLK (PA14), GND, 3.3 V**. Unlike the ESP32 board, which has a USB-UART chip on board, the STM32 board can't be flashed straight over USB, so it needs an ST-Link or a USB-UART adapter (from the report's reference list). The steps below use an ST-Link. **🤖** Flash it outside the cube board, powered by the ST-Link.
 4. **Project → Build Project**, then **Run → Run** (or **Run As → STM32 C/C++ Application**).
@@ -1256,6 +1388,8 @@ More detail: [firmware.md](docs/reference/firmware.md) (AI-generated, check it a
 
 Open the Serial Monitor at **115200 baud** with line ending **"New Line"**. Words are separated by a single space. Other line-ending settings break some commands.
 
+<div align="center">
+
 | Command                                                                                 | What it does                                                                                                           |
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `effect full` / `normal` / `random` / `rain` / `frame` / `corner`                       | Show one effect                                                                                                        |
@@ -1270,6 +1404,8 @@ Open the Serial Monitor at **115200 baud** with line ending **"New Line"**. Word
 | `debug <game\|dabble\|serial> <0\|1>`                                                   | Turn debug prints on or off. ⚠️ `debug serial 0` turns the console itself off until you restart.                       |
 | `dabble <0\|1>`                                                                         | Stop or resume reading the phone                                                                                       |
 | `restart`                                                                               | Reboot the ESP32                                                                                                       |
+
+</div>
 
 In Bluetooth-only mode (STM32 plugged in), `fet`, `mbi` and `config` are blocked, because the STM32 drives the cube. `effect`, `game` and the `w a s d q e` keys also have no visible effect, since the ESP32 only forwards button states to the STM32.
 
@@ -1294,11 +1430,13 @@ In Bluetooth-only mode (STM32 plugged in), `fet`, `mbi` and `config` are blocked
 - The ESP32 firmware depends on board package 2.0.14 because of DabbleESP32.
 - On the team's board the unused SN74LS07 inputs (4A, 5A) were left floating; a comment in the code recommends tying them to GND.
 
+<div align="center">
+
 | Problem                                 | Likely cause and fix                                                                                                                                                                         |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Cube dark after flashing                | Expected behaviour. Press Start in Dabble, or send `effect full` from the Serial Monitor.                                                                                                    |
 | A whole layer is dark                   | Broken anode joint, or the wire to the XH connector. Check that the MOSFET gate goes to about 0 V when that layer should be on (type `restart`, then `fet <layer> 0` to hold that layer on). |
-| A whole column is dark                  | Broken cathode joint between layers, or the MBI5026 output doesn't reach the column pad.                                                                                                     |
+| A whole column is dark                  | Broken cathode joint between layers, a loose joint between the column and its header pin, or the MBI5026 output doesn't reach the column pad.                                                |
 | Faint ghost LEDs                        | Layers switched before blanking (keep the order in `SPIOutput()`), or the 2.4 kΩ pull-ups are too slow for the SPI clock: lower the clock.                                                   |
 | Wrong LEDs light, or random patterns    | Bit order (check `SPIByteMapping()`), SN74LS07 not powered, a pull-up missing, or the SPI clock too fast.                                                                                    |
 | All layers on at power-up               | A 7.5 kΩ gate pull-up is missing.                                                                                                                                                            |
@@ -1308,6 +1446,8 @@ In Bluetooth-only mode (STM32 plugged in), `fet`, `mbi` and `config` are blocked
 | ESP32 keeps restarting                  | The STM32 was plugged or unplugged while powered (this triggers a deliberate restart), or IO4 is not connected properly.                                                                     |
 | Serial commands say "Command not found" | Set the Serial Monitor line ending to **"New Line"**.                                                                                                                                        |
 | Flicker or uneven brightness            | Lower `pwmRes`, raise the SPI clock (as long as no faint LEDs appear, see the "Faint ghost LEDs" row), or move the refresh into a timer interrupt (STM32).                                   |
+
+</div>
 
 <a id="en-repo"></a>
 
@@ -1329,6 +1469,8 @@ LED_Cube_6x6x6/
 > [!WARNING]
 > The notes in [`docs/reference/`](docs/reference) were **generated by AI** to make the materials easier to search. They can contain mistakes. Use them as a map, and check every number in the original files.
 
+<div align="center">
+
 | Note                                                                    | Summarises                                                 |
 | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
 | [report-summary.md](docs/reference/report-summary.md)                   | The report: analysis, calculations, flowcharts, results    |
@@ -1339,6 +1481,8 @@ LED_Cube_6x6x6/
 | [project-sheet.md](docs/reference/project-sheet.md)                     | The Google Sheet (the Sheet itself is the source of truth) |
 | [drive-pictures.md](docs/reference/drive-pictures.md)                   | Photos and videos on Google Drive                          |
 | [firmware.md](docs/reference/firmware.md)                               | Pin maps, refresh pipeline, modes, serial commands         |
+
+</div>
 
 <a id="en-resources"></a>
 
@@ -1356,15 +1500,19 @@ Written by the team (source of truth):
 
 You may use, copy, modify and redistribute this project, including for commercial purposes, **provided you give attribution**: name the original authors (Ho Chi Minh City University of Technology, VNU-HCM: Nguyễn Phước Khang, Nguyễn Phúc Khang, Nguyễn Lưu Gia Huy, Nguyễn Nhất Huy) and link to this repository.
 
+<div align="center">
+
 | Component                                                                                               | License                            |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | Source code (`LED_Cube_6x6x6.ino`, the team's files in `STM32F103C8T6/Core`, `pwm plotter.py`)          | [MIT](LICENSE.txt)                 |
 | Hardware design (schematics, PCB, jig drawing), documentation, report, figures and photos               | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
 | Third-party files: the datasheets in `Materials/` and ST's HAL/CMSIS drivers in `STM32F103C8T6/Drivers` | Original publisher's license       |
 
+</div>
+
 ### 📞 Contact
 
-- [Nguyễn Phước Khang (Facebook)](https://facebook.com/KhgPh) - ([GitHub](https://github.com/123khg))
+- Nguyễn Phước Khang: [Facebook](https://facebook.com/KhgPh) · [GitHub](https://github.com/123khg)
 
 Repository: [https://github.com/123khg/LED_Cube_6x6x6](https://github.com/123khg/LED_Cube_6x6x6)
 

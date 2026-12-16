@@ -273,7 +273,7 @@ Note: the SN74LS07 is **not** used for the MOSFETs; it only buffers the MBI5026 
   - Centre: SN74LS07 adapter (P3/P4) with U15.
   - Bottom row: the three MBI5026 adapters, left to right **U4 (P9/P10), U3 (P7/P8), U2 (P5/P6)**, each with its R-EXT
     (R3, R2, R1) and 100 nF cap below it. Pull-up pairs R4/R5 (right edge), R6-R9 (centre), R10/R11 (near U4).
-  - Right two-thirds: the **6 x 6 grid of column pads** where the cube's 36 cathode legs are soldered. Pitch is
+  - Right two-thirds: the **6 x 6 grid of column pads**. Each pad carries a single male header pin, and the cube's 36 steel column rods are soldered onto those pins (cube and board flipped, one column at a time; see README Step 6). Pitch is
     **20.3 mm** in both directions (measured from the 1:1 PDF), which matches the LED jig.
 - Through-hole parts everywhere except the MBI5026 and SN74LS07, which are SMD chips soldered to plug-in adapter boards.
 
@@ -298,8 +298,8 @@ Note: the SN74LS07 is **not** used for the MOSFETs; it only buffers the MBI5026 
    design the ESP32 checks IO4 and releases the bus if the STM32 is present. In the 2025-11-17 design there is no such
    check, so do not run both drivers at once.
 8. **Power the MCU boards from one source.** The +5V rail feeds the 5V pins of both MCU boards. Plugging a USB cable into a
-   board while the bench supply is on connects USB 5 V and the bench 5 V together; to be safe, flash with the bench supply
-   off or with a USB cable whose 5 V line is not connected.
+   board while the bench supply is on connects USB 5 V and the bench 5 V together. The author reports that running from laptop USB
+   and the bench supply at the same time caused no problems on the team's board (16/12/2026).
 9. **3.3 V pins near a 5 V pull-up**: the gate pull-ups go to 5 V, and the FET pins are 3.3 V pins (ESP32 GPIOs and STM32
    PA1-PA6 are not 5 V tolerant). The 7.5 k / 180 Ohm network keeps the injected current small (about 0.2 mA), so it works,
    but do not reduce the 7.5 k value.

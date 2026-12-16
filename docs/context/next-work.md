@@ -5,16 +5,15 @@
 
 ## More documentation
 
-- Add photos of each build stage from Drive to the README steps (OSHWA best practice: multiple viewpoints and assembly stages). Drive file IDs are in [../reference/drive-pictures.md](../reference/drive-pictures.md).
+- Build photos are now in the README for Steps 4–6 (`Materials/build/`). Still missing: the first-light/testing and STM32-revision stages. Drive file IDs are in [../reference/drive-pictures.md](../reference/drive-pictures.md).
 - Export Gerber/PDF of the 25/01/2026 PCB next to the EasyEDA source, so the board can be ordered as a real PCB.
-- Replace the 🤖 tips with the team's own practice once confirmed.
 
 ## Video scripts (outline, one video each or one long video)
 
 1. Why an LED cube: goals, idea scoring (14 vs 10), why 6×6×6 (432 joints / 42 lines).
 2. Multiplexing and ghosting: Cube-structure figures 01→09, then the real common-anode design.
 3. Circuit walkthrough: MBI5026 constant current (15.75 mA), SN74LS07 level shifting, P-MOSFET layers, power budget.
-4. Jig and soldering: jig maths (20.3 mm, Ø5.05 mm), one layer start to finish, battery test.
+4. Jig and soldering: jig maths (20.3 mm, Ø5.05 mm), one layer start to finish, multimeter diode test of each LED.
 5. Board build on perfboard: socket everything, continuity checks before chips.
 6. Firmware: canvas → 48 bits → reverse → 6 bytes → latch; temporal-distribution PWM with `pwm plotter.py`.
 7. Demo and lessons learned: Dabble control, effects, STM32 upgrade, known limitations.

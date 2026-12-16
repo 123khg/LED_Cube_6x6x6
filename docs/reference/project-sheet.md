@@ -68,7 +68,7 @@
 | App code (Dabble) | 11/10/2025 | 09/11/2025 | Bluetooth; press/hold; resolve multiple buttons. DabbleESP32 breaks on ESP32 core > 2.0.14 | Phúc Khang |
 | PWM mapping | 13/10/2025 | 14/12/2025 | Even chopping, bit-plane PWM, high frequency; Python prototype 17/10 | Phước Khang |
 | Draw circuit | 14/10/2025 | 17/11/2025 | Compact, noise-resistant | Phước Khang |
-| Solder LEDs | 28/10/2025 | 10/12/2025 | Straight rows, correct polarity, jig; common anode per layer, cathodes = columns; test each layer with battery + resistor; one stiff rod per layer | All |
+| Solder LEDs | 28/10/2025 | 10/12/2025 | Straight rows, correct polarity, jig; common anode per layer, cathodes = columns; test each layer with battery + resistor (in practice the team used a multimeter in diode mode, author 16/12/2026); one stiff rod per layer | All |
 | Food code | 01/11/2025 | 12/11/2025 | Detect eaten; grow; respawn off the snake | Nhất Huy |
 | Game state | 01/11/2025 | 11/12/2025 | Head and apple brightest, body dimmer; hitting body ends; random 3-segment start | Nhất Huy, Gia Huy |
 | Fireworks | 01/11/2025 | 14/12/2025 | "Win" when length ≥ 6; fireworks on death if won | Gia Huy |

@@ -20,8 +20,8 @@ Hot-swapping the STM32 in either direction makes the ESP32 call `ESP.restart()`.
 
 ## ESP32 (Arduino) toolchain
 
-- Board package **esp32 by Espressif 2.0.14** (newer 3.x breaks DabbleESP32: `ledcAttachPin` → `ledcAttach` refactor).
-- Library **DabbleESP32** (from the Arduino Library Manager; the Sheet notes it breaks on ESP32 core > 2.0.14). Bluetooth name `ESP32_Snake`. Phone app: Dabble → Gamepad.
+- Board package **esp32 by Espressif 2.0.14**. Confirmed by the author (16/12/2026): with 3.x the sketch does not compile or upload because DabbleESP32 is incompatible. (The usual cause is the 3.x LEDC API change, `ledcAttachPin` → `ledcAttach`; that detail is AI background, not checked.)
+- Library **DabbleESP32 1.5.1** (from the Arduino Library Manager; the Sheet notes it breaks on ESP32 core > 2.0.14). Bluetooth name `ESP32_Snake`. Phone app: Dabble → Gamepad.
 - Serial 115200 baud.
 
 ### ESP32 pin map
@@ -40,6 +40,8 @@ Hot-swapping the STM32 in either direction makes the ESP32 call `ESP.restart()`.
 ## STM32F103C8T6 core board pin map (from `.ioc`)
 
 The schematic footprint is the LCKFB-DKX-STM32F103C8T6 core board (40 pins), not a Blue Pill; the two boards have different pin orders.
+
+IDE: the team used an older STM32CubeIDE 1.x release (author, 16/12/2026; exact number not recorded). The `.ioc` says `MxCube.Version=6.5.0`. Newer releases changed the interface, and from 2.0 STM32CubeMX is no longer built into the IDE [AI background].
 
 | Function | Pin |
 |---|---|

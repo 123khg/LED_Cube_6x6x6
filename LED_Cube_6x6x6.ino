@@ -527,7 +527,7 @@ void initSnake() {
 
 
   for (int i = 1; i < bodySize; i++)
-    snake[i] = {snake[i-1].x + i*coordIncrease.x, snake[i-1].y + i*coordIncrease.y, snake[i-1].z + i*coordIncrease.z};
+    snake[i] = {snake[0].x + i*coordIncrease.x, snake[0].y + i*coordIncrease.y, snake[0].z + i*coordIncrease.z};
 }
 
 void initFood() { // Nhat Huy

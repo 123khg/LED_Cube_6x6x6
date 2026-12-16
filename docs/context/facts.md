@@ -37,6 +37,7 @@
 | Layer spacing | Equal to horizontal pitch | [Sheet] jig task |
 | Board | Hand-built on FR4 perfboard 15 × 20 cm; min 14 × 14 cm (pitch ≈ 8 holes, footprint ≥ 124.34 mm) | [Sheet] |
 | Rods | 42 × steel 2 mm × 120 mm (36 columns + 6 layers) | [Sheet] |
+| Build and mounting | Layers soldered in the jig, then the 36 rod columns raised (held upright and at height by many alligator clips) and the layers soldered onto them (layer 0 first), off the board. Cube and board are then both flipped, the board laid on top, and each column soldered from above onto a single male header pin on its pad | author (16/12/2026), [Drive] |
 | Layer connector | XH2.54 6-pin; pin 1 = layer 0 (bottom) … pin 6 = layer 5 | [Sch] |
 | Cost | 631,410 VND hardware (Sheet total 666,410 incl. a 35,000 snack row) | [Sheet] |
 | Shops | Thegioiic, Icdayroi, Linhkienthuduc | [Sheet] |
@@ -56,7 +57,7 @@
 
 | Fact | Value | Source |
 |---|---|---|
-| Toolchain | Arduino, esp32 core 2.0.14 (DabbleESP32 breaks above), DabbleESP32 1.5.1; STM32CubeIDE HAL | [Sheet], [Code] header comment |
+| Toolchain | Arduino, esp32 core 2.0.14 (DabbleESP32 breaks above; author confirmed 3.x does not compile/upload), DabbleESP32 1.5.1; STM32CubeIDE (older 1.x release, `.ioc` from STM32CubeMX 6.5.0; newer releases changed the UI) with HAL | [Sheet], [Code] header comment, `.ioc`, author |
 | Bluetooth name | `ESP32_Snake`; Dabble GamePad | [Code], [Report] §5.3.2 |
 | STM32 mode | Tested on the final hardware (January 2026) | author |
 | Modes | Drive (ESP32 drives cube) / Bluetooth-only (ESP32 relays 8 bytes over I2C, STM32 drives); chosen at boot in a 500 ms check; hot-plug forces `ESP.restart()` | [Code] |

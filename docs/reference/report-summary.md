@@ -101,7 +101,7 @@ Research (how cubes scan, how fast) → learn (ESP32 C, Dabble, parts) → draw 
 
 ## 7. Results, testing, limitations (collected from across the report)
 - Working cube with snake + fireworks + idle effects; 5.0 V / 0.14 A typical.
-- Testing: each layer with a coin cell/battery + resistor before stacking; continuity/short checks; light-by-coordinate tests; Python PWM prototype.
+- Testing: each layer with a coin cell/battery + resistor before stacking (in practice the team used a multimeter in diode mode, author 16/12/2026); continuity/short checks; light-by-coordinate tests; Python PWM prototype.
 - Limitations: no hardware PWM, discrete high side, Dabble core-version lock, occasional jitter, media playback dropped.
 - Future work: STM32 as dedicated driver (done in 01/2026), timer-interrupt + DMA refresh, media playback, OLED/LCD, KiCad PCB.
 
