@@ -40,3 +40,11 @@ Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP21
 
 - Which USB-UART chip is on the ESP32 board used (for driver instructions).
 - Confirm the 🤖 tips above with the team's own practice.
+
+## Found in README review (16/12/2026)
+
+- Steel rods: the BOM lists 42 × 2 mm rods (36 columns + 6 layers), but the build steps only use a rod for a column "where a leg is too short". Ask the author whether every column was reinforced with a rod.
+- Food never spawns at coordinate 5: `initFood()` uses `random(0, 5)` (returns 0–4). Possible bug; now listed under known limitations.
+- STM32 firmware runs at `.fps = 180` (config.c), ESP32 at 60.
+- Jig pitch rule: the Sheet measures the leg from 3 mm below the LED body; the report says the pitch is 0.5 mm shorter than the leg (20.3 mm). Ask the author which rule to give builders using other LEDs.
+- "First-year students / first semester" was removed from the README as unsourced; restore if the author confirms.
