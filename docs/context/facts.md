@@ -14,7 +14,7 @@
 | Repo | https://github.com/123khg/LED_Cube_6x6x6 | [Report] refs |
 | Motivation | Creative, covers the skills an Electrical-faculty student needs; decorative lamp; aimed at the BK Science & Engineering Day contest (photo "Ngày hội KHKT BK.jpg" on Drive) | [Report] §2, [Drive] |
 | Idea choice | Images/video scored 4/5/5 = 14; Snake 2/4/4 = 10 (complexity/workload/time) → Snake with Dabble app | [Report] Table 3.2 |
-| License | Code MIT (`LICENSE`); hardware design, docs, figures, photos CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`); third-party datasheets and ST drivers keep their own. Author's intent: free for any use incl. commercial, with credit | author (thread, 16/12/2026) |
+| License | Code MIT (`LICENSE.txt`); hardware design, docs, figures, photos CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`); third-party datasheets and ST drivers keep their own. Author's intent: free for any use incl. commercial, with credit | author (thread, 16/12/2026) |
 
 ## Hardware
 

@@ -647,7 +647,7 @@ Bạn được tự do sử dụng, sao chép, chỉnh sửa và phân phối l�
 
 | Thành phần                                                                                                     | Giấy phép                           |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Mã nguồn (`LED_Cube_6x6x6.ino`, các file của nhóm trong `STM32F103C8T6/Core`, `pwm plotter.py`)                | [MIT](LICENSE)                      |
+| Mã nguồn (`LED_Cube_6x6x6.ino`, các file của nhóm trong `STM32F103C8T6/Core`, `pwm plotter.py`)                | [MIT](LICENSE.txt)                  |
 | Thiết kế phần cứng (sơ đồ nguyên lý, PCB, bản vẽ khung), tài liệu, báo cáo, hình và ảnh                        | [CC BY 4.0](LICENSE-CC-BY-4.0.txt)  |
 | Tài liệu của bên thứ ba: datasheet trong `Materials/` và driver HAL/CMSIS của ST trong `STM32F103C8T6/Drivers` | Theo giấy phép gốc của nhà sản xuất |
 
@@ -1358,7 +1358,7 @@ You may use, copy, modify and redistribute this project, including for commercia
 
 | Component                                                                                               | License                            |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Source code (`LED_Cube_6x6x6.ino`, the team's files in `STM32F103C8T6/Core`, `pwm plotter.py`)          | [MIT](LICENSE)                     |
+| Source code (`LED_Cube_6x6x6.ino`, the team's files in `STM32F103C8T6/Core`, `pwm plotter.py`)          | [MIT](LICENSE.txt)                 |
 | Hardware design (schematics, PCB, jig drawing), documentation, report, figures and photos               | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
 | Third-party files: the datasheets in `Materials/` and ST's HAL/CMSIS drivers in `STM32F103C8T6/Drivers` | Original publisher's license       |
 
