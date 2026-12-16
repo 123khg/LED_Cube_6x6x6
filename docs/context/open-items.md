@@ -43,8 +43,9 @@ Marked 🤖 in the README: LED test resistor 150–220 Ω, USB driver CH340/CP21
 
 ## Found in README review (16/12/2026)
 
-- Steel rods: the BOM lists 42 × 2 mm rods (36 columns + 6 layers), but the build steps only use a rod for a column "where a leg is too short". Ask the author whether every column was reinforced with a rod.
-- Food never spawns at coordinate 5: `initFood()` uses `random(0, 5)` (returns 0–4). Possible bug; now listed under known limitations.
+- Steel rods: RESOLVED (author, 16/12/2026, and Drive build photos). All 36 columns are 2 mm steel rods, soldered onto single male header pins on the board; layers are then soldered onto the rods bottom-up.
+- Food never spawned at coordinate 5 (`random(0, 5)`). FIXED 16/12/2026: `random(0, 6)` in the .ino and `RNG(0, 6)` in STM32 game_mechanics.c. Not yet re-tested on hardware.
 - STM32 firmware runs at `.fps = 180` (config.c), ESP32 at 60.
 - Jig pitch rule: the Sheet measures the leg from 3 mm below the LED body; the report says the pitch is 0.5 mm shorter than the leg (20.3 mm). Ask the author which rule to give builders using other LEDs.
 - "First-year students / first semester" was removed from the README as unsourced; restore if the author confirms.
+- Jig holes: author reports LEDs are still loose in 5.05 mm holes; 5.03 mm suggested but untested.

@@ -97,9 +97,9 @@ void initSnake(void) {
 void initFood(void) {
   bool check;
   do {
-    food.x = RNG(0, 5);
-    food.y = RNG(0, 5);
-    food.z = RNG(0, 5);
+    food.x = RNG(0, 6);
+    food.y = RNG(0, 6);
+    food.z = RNG(0, 6);
     check = false;
 
     for (int i = 0; i < bodySize; ++i) {

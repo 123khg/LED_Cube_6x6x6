@@ -533,9 +533,9 @@ void initSnake() {
 void initFood() { // Nhat Huy
   bool check;
   do {
-    food.x = random(0, 5);
-    food.y = random(0, 5);
-    food.z = random(0, 5);
+    food.x = random(0, 6);
+    food.y = random(0, 6);
+    food.z = random(0, 6);
     check = false;
 
     for (int i=0; i < bodySize; ++i){
