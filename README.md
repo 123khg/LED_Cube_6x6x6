@@ -397,6 +397,18 @@ Quy tắc từ Sheet (task "Hàn LED 6x6x6"): ngay hàng thẳng lối, đúng c
 3. Hàn dây từ thanh anode của từng tầng vào dây XH 6 chân: **chân 1 = tầng 0 (dưới cùng) … chân 6 = tầng 5 (trên cùng)**.
 4. Ghép xong tầng nào, kiểm tra tầng đó rồi mới ghép tầng tiếp theo. Để kiểm tra, hãy nạp code trước ([Bước 7](#vi-step7)), cắm ESP32 vào mạch, nối dây anode của tầng vừa ghép vào đầu XH, rồi gõ `effect full` trong Serial Monitor ([Bước 8](#vi-step8)).
 
+Quá trình dựng khối LED của nhóm:
+
+<table>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/02-bat-dau-dung-cot.jpg"><img src="Materials/build/02-bat-dau-dung-cot.jpg" width="360"/></a><br/><em>Bắt đầu dựng các cột thép</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/03-dung-nua-cot.jpg"><img src="Materials/build/03-dung-nua-cot.jpg" width="360"/></a><br/><em>Đã dựng được một nửa số cột</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/04-chuan-bi-cac-tang.jpg"><img src="Materials/build/04-chuan-bi-cac-tang.jpg" width="360"/></a><br/><em>Chuẩn bị các tầng LED để hàn lên cột</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/05-han-tang-2.jpg"><img src="Materials/build/05-han-tang-2.jpg" width="360"/></a><br/><em>Đã hàn tầng 2 vào cột</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/06-han-4-tang.jpg"><img src="Materials/build/06-han-4-tang.jpg" width="360"/></a><br/><em>Đã hàn được 4 tầng</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/07-han-du-6-tang.jpg"><img src="Materials/build/07-han-du-6-tang.jpg" width="360"/></a><br/><em>Đã hàn xong cả 6 tầng</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Suy ngẫm về cuộc sống sau khi hàn xong khối LED</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>Khối LED sáng toàn bộ</em></td></tr>
+  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>Khối LED đã hàn hoàn chỉnh lên board</em></td></tr>
+</table>
+
+🎥 Video kiểm tra LED: [Test LED đau khổ](https://drive.google.com/file/d/1sAk_2KDfNUY4nnyhUHFmD5vaOp6n5g70/view)
+
 **Hệ trục tọa độ** dùng trong code (báo cáo mục 5.3.3.1): gốc (0, 0, 0) nằm ở **góc dưới bên phải, gần người chơi nhất**.
 
 <div align="center"><img src="Materials/H%E1%BB%87%20tr%E1%BB%A5c%20t%E1%BB%8Da%20%C4%91%E1%BB%99.png" alt="Hệ trục tọa độ" width="480" /></div>
@@ -1026,6 +1038,18 @@ Rules from the Sheet (task "Hàn LED 6x6x6"): straight rows, correct +/− polar
 2. Solder the layers onto the columns one by one, starting with **layer 0 (bottom)**: each LED's cathode leg is soldered to its column rod. **The vertical spacing equals the horizontal spacing (20.3 mm)**, as planned in Step 3. **🤖** A few spacer blocks of that height help keep it even.
 3. Solder one wire from each layer's anode rod to the XH 6-pin cable: **pin 1 = layer 0 (bottom) … pin 6 = layer 5 (top)**.
 4. After each layer, test it before adding the next one. To test, flash the firmware first ([Step 7](#en-step7)), plug the ESP32 into the board, connect the new layer's anode wire to the XH connector, then type `effect full` in the Serial Monitor ([Step 8](#en-step8)).
+
+How the team built the cube:
+
+<table>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/02-bat-dau-dung-cot.jpg"><img src="Materials/build/02-bat-dau-dung-cot.jpg" width="360"/></a><br/><em>Starting to raise the steel columns</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/03-dung-nua-cot.jpg"><img src="Materials/build/03-dung-nua-cot.jpg" width="360"/></a><br/><em>Half of the columns in place</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/04-chuan-bi-cac-tang.jpg"><img src="Materials/build/04-chuan-bi-cac-tang.jpg" width="360"/></a><br/><em>Layers ready to be soldered onto the columns</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/05-han-tang-2.jpg"><img src="Materials/build/05-han-tang-2.jpg" width="360"/></a><br/><em>Layer 2 soldered onto the columns</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/06-han-4-tang.jpg"><img src="Materials/build/06-han-4-tang.jpg" width="360"/></a><br/><em>Four layers done</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/07-han-du-6-tang.jpg"><img src="Materials/build/07-han-du-6-tang.jpg" width="360"/></a><br/><em>All six layers done</em></td></tr>
+  <tr><td align="center" valign="top" width="50%"><a href="Materials/build/08-suy-ngam.jpg"><img src="Materials/build/08-suy-ngam.jpg" width="360"/></a><br/><em>Contemplating life after finishing the cube</em></td><td align="center" valign="top" width="50%"><a href="Materials/build/09-khoi-led-sang.jpg"><img src="Materials/build/09-khoi-led-sang.jpg" width="360"/></a><br/><em>The whole cube lit</em></td></tr>
+  <tr><td align="center" valign="top" colspan="2"><a href="Materials/build/10-han-khoi-led-vao-board.jpg"><img src="Materials/build/10-han-khoi-led-vao-board.jpg" width="360"/></a><br/><em>The finished cube soldered onto the board</em></td></tr>
+</table>
+
+🎥 LED test video: ["Test LED đau khổ"](https://drive.google.com/file/d/1sAk_2KDfNUY4nnyhUHFmD5vaOp6n5g70/view)
 
 **Coordinate system** used by the code (report §5.3.3.1): the origin (0, 0, 0) is the **bottom-right corner closest to the player**.
 
