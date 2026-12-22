@@ -67,6 +67,12 @@ default.size.stdout \
 OBJDUMP_LIST += \
 LED\ Cube\ STM32F103C8T6.list \
 
+OBJCOPY_HEX += \
+LED\ Cube\ STM32F103C8T6.hex \
+
+OBJCOPY_BIN += \
+LED\ Cube\ STM32F103C8T6.bin \
+
 
 # All Target
 all: main-build
@@ -90,12 +96,22 @@ LED\ Cube\ STM32F103C8T6.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_T
 	@echo 'Finished building: $@'
 	@echo ' '
 
+LED\ Cube\ STM32F103C8T6.hex: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objcopy  -O ihex $(EXECUTABLES) "LED Cube STM32F103C8T6.hex"
+	@echo 'Finished building: $@'
+	@echo ' '
+
+LED\ Cube\ STM32F103C8T6.bin: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objcopy  -O binary $(EXECUTABLES) "LED Cube STM32F103C8T6.bin"
+	@echo 'Finished building: $@'
+	@echo ' '
+
 # Other Targets
 clean:
-	-$(RM) LED\ Cube\ STM32F103C8T6.elf LED\ Cube\ STM32F103C8T6.list LED\ Cube\ STM32F103C8T6.map LED\\ Cube\\ STM32F103C8T6.elf default.size.stdout
+	-$(RM) LED\ Cube\ STM32F103C8T6.bin LED\ Cube\ STM32F103C8T6.elf LED\ Cube\ STM32F103C8T6.hex LED\ Cube\ STM32F103C8T6.list LED\ Cube\ STM32F103C8T6.map LED\\ Cube\\ STM32F103C8T6.elf default.size.stdout
 	-@echo ' '
 
-secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)
+secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST) $(OBJCOPY_HEX) $(OBJCOPY_BIN)
 
 fail-specified-linker-script-missing:
 	@echo 'Error: Cannot find the specified linker script. Check the linker settings in the build configuration.'
