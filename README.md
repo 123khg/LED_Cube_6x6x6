@@ -33,7 +33,7 @@
 # 🇻🇳 Bản tiếng Việt
 
 > [!WARNING]
-> **README này do AI (Claude) soạn và có thể còn sai sót.** Nội dung được tổng hợp từ báo cáo, Google Sheet, sơ đồ mạch và mã nguồn của nhóm, nhưng vẫn có thể sai ở một con số, một chân linh kiện hay một bước thực hiện. Các tài liệu gốc do nhóm tự viết và kiểm tra mới là **nguồn thông tin chính xác**. Trước khi mua linh kiện, hàn mạch hay cấp điện, bạn nên đối chiếu với:
+> 🤖 **README này do AI (Claude) soạn và có thể còn sai sót.** Nội dung được tổng hợp từ báo cáo, Google Sheet, sơ đồ mạch và mã nguồn của nhóm, nhưng vẫn có thể sai ở một con số, một chân linh kiện hay một bước thực hiện. Các tài liệu gốc do nhóm tự viết và kiểm tra mới là **nguồn thông tin chính xác**. Trước khi mua linh kiện, hàn mạch hay cấp điện, bạn nên đối chiếu với:
 >
 > - 📊 [Google Sheet quản lý dự án][sheet-url]: tài liệu học, tiến độ, tính toán, danh sách mua linh kiện
 > - 📄 [Báo cáo (PDF, 25/01/2026)](Materials/B%C3%81O%20C%C3%81O%20LED%20Cube_2026-01-25.pdf)
@@ -61,12 +61,12 @@
    - [Bước 8: Cấp nguồn và chạy thử lần đầu](#vi-step8)
    - [Bước 9: Chơi rắn săn mồi](#vi-step9)
    - [Bước 10 (tùy chọn): Thêm STM32](#vi-step10)
-6. [Giải thích firmware, kèm lưu đồ](#vi-firmware)
+6. [Giải thích firmware](#vi-firmware)
 7. [Lệnh debug qua Serial](#vi-serial)
 8. [Mở rộng thiết kế](#vi-custom)
 9. [Xử lý sự cố](#vi-trouble)
 10. [Cấu trúc thư mục](#vi-repo)
-11. [Tài liệu, giấy phép và tác giả đề tài](#vi-resources)
+11. [Tài liệu](#vi-resources)
 
 </details>
 
@@ -182,6 +182,8 @@ Trong khối LED của dự án này:
 - Các LED trong mỗi **tầng** nối chung **anode (+)**. Mỗi tầng được nối lên +5 V thông qua một **P-MOSFET** (IRF9Z24N) làm khóa đóng cắt.
 - Vi điều khiển lần lượt bật tầng 0, tầng 1, …, tầng 5 rồi lặp lại, 60 lần mỗi giây (firmware STM32 đặt 180 lần mỗi giây). Nhờ hiện tượng lưu ảnh trên võng mạc, mắt thấy toàn bộ hình 3D như sáng cùng lúc.
 
+> 🤖 **Lưu ý về "180 lần mỗi giây":** 180 chỉ là giá trị khai báo trong `STM32F103C8T6/Core/Src/config.c` (`.fps = 180`, dùng để tính chu kỳ chuyển tầng 925 "µs"). Trên thực tế TIM2 của STM32 chạy khoảng 0.889 MHz (64 MHz / 72) và `micros()` đọc thẳng bộ đếm này, nên 925 nhịp kéo dài khoảng 1.04 ms mỗi tầng → tần số làm mới thật chỉ khoảng **160 lần/giây**. Ngoài ra mỗi lần gửi 48 bit qua SPI 4 MHz đã mất 12 µs, nên 180 × 6 × 256 = 276 480 lần/giây (≈ 3.6 µs mỗi lần) là **không khả thi**. Hãy coi tốc độ thực tế thấp hơn các con số này; nếu thấy nhấp nháy, giảm `pwmRes` hoặc `fps`.
+
 Khối n × n × n cần **2n³ mối hàn** và **n² + n đường điều khiển** (báo cáo, Bảng 3.1): khối 5³ cần 250 mối hàn và 30 đường, **khối 6³ cần 432 mối hàn và 42 đường**, khối 7³ cần 686 mối hàn và 56 đường.
 
 <a id="vi-prereq"></a>
@@ -196,7 +198,7 @@ Bạn không cần có kiến thức nền về điện tử hay lập trình. [
 
 - Mỏ hàn (loại chỉnh nhiệt sẽ dễ hàn hơn), thiếc hàn sợi nhỏ (nhóm dùng 63/37, 0.3 mm), mỡ hàn, ống hút thiếc hoặc dây hút thiếc
 - Đồng hồ vạn năng (đồng hồ VOM) có chế độ đo thông mạch (kêu bíp) và thang đo diode (`▷|`), dùng để kiểm tra mạch và từng LED
-- Nguồn 5 V. Theo báo cáo, dòng tối đa là **0.55 A** (ESP32 và các IC 0.12 A, khối LED tối đa 0.43 A); khi chạy thực tế đo được 0.14 A. Có thể cấp nguồn theo một trong các cách sau:
+- Nguồn 5 V. Theo báo cáo, dòng tối đa là **0.55 A** (ESP32 và các IC 0.12 A, khối LED tối đa 0.43 A). **🤖** Con số 0.43 A trong báo cáo là ước tính; gần đây nhóm đo lại thấy dòng thực tế lên tới khoảng **0.57 A** (gần bằng 36 × 15.75 mA ≈ 0.567 A khi cả một tầng LED sáng hết), nên hãy chọn nguồn 5 V có dòng định mức từ **1 A** trở lên. Con số 0.14 A trong ảnh nguồn của báo cáo chỉ là một thời điểm đo, không đại diện cho cả lúc chạy. Có thể cấp nguồn theo một trong các cách sau:
   - cổng USB-C của ESP32, cấp từ củ sạc điện thoại hoặc laptop
   - nguồn DC để bàn chỉnh về 5 V, nối vào cổng +5V/GND trên mạch (báo cáo dùng nguồn NICE-POWER 30 V/10 A)
   - cắm cả hai cùng lúc (tác giả đã thử, không gây hại)
@@ -255,6 +257,8 @@ Danh sách mua không gồm nguồn 5 V (nhóm có sẵn) và **board STM32** (c
 > [!NOTE]
 > File BOM xuất từ EasyEDA ([`BOM_LED-Cube-6x6x6-V1_2025-11-17.csv`](Materials/BOM_LED-Cube-6x6x6-V1_2025-11-17.csv)) chưa đầy đủ: thiếu 2 tụ 4700 µF và ghi nhầm mã hàng rào 1x14 thành "1\*11P". Hãy mua theo danh sách trong Sheet.
 
+> 🤖 Bảng mua trong báo cáo ghi tấm mica là **121 × 121 mm**, còn bản vẽ PDF và phần mô tả thiết kế là **121.5 × 121.5 mm** (khớp với 10 + 5 × 20.3 + 10); hãy đặt theo 121.5 × 121.5 mm như ở [Bước 3](#vi-step3).
+
 <a id="vi-build"></a>
 
 ## 🔨 Các bước thực hiện
@@ -265,7 +269,7 @@ Danh sách mua không gồm nguồn 5 V (nhóm có sẵn) và **board STM32** (c
 
 Ngay từ đầu, nhóm đã lập kế hoạch cho toàn bộ dự án trong một [Google Sheet][sheet-url]. Bạn có thể tạo bản sao (**Tệp → Tạo bản sao**) để dùng làm mẫu:
 
-1. **Phân tích ý tưởng, tab "FR DP A R R C".** Với mỗi chức năng mong muốn, ghi lại yêu cầu, phân tích, rủi ro và giải pháp, rồi chấm điểm từng ý tưởng theo độ phức tạp, khối lượng công việc và thời gian. Nhóm so sánh "chạy ảnh/video/gif" (tổng 14 điểm; điểm càng cao càng tốn công) với "game con rắn 3D" (tổng 10 điểm) và chọn rắn săn mồi 3D vì tốn ít công sức hơn (báo cáo, Bảng 3.1 và 3.2).
+1. **Phân tích ý tưởng, tab "FR DP A R R C".** Với mỗi chức năng mong muốn, ghi lại yêu cầu, phân tích, rủi ro và giải pháp, rồi chấm điểm từng ý tưởng theo độ phức tạp, khối lượng công việc và thời gian. Nhóm so sánh "chạy ảnh/video/gif" (tổng 14 điểm; điểm càng cao càng tốn công) với "game con rắn 3D" (tổng 10 điểm) và chọn rắn săn mồi 3D vì tốn ít công sức hơn (báo cáo, Bảng 3.2).
 2. **Bảng công việc.** Các cột: công việc (task), trạng thái, ngày bắt đầu, hạn chót, _kết quả mong muốn_ (Desired Result), ghi chú, thành viên. Xác định rõ kết quả mong muốn (điều kiện để coi là xong) trước khi bắt tay vào làm. Ví dụ, phần code con rắn trong Sheet ghi: _không đi lùi; đầu chạm tường này thì ló ra tường bên kia; mỗi lần chỉ nhận 1 nút; không đi chéo_.
 3. **Danh sách mua.** Linh kiện, nơi mua, người trả tiền, số lượng, đơn giá, tổng tiền, đã mua ✓.
 4. **Bảng kiến thức (Knowledge).** Gồm chủ đề, mô tả, kênh và link; các link trong [lộ trình học](#vi-learning) đều lấy từ bảng này.
@@ -305,6 +309,8 @@ Nhóm báo cáo tiến độ trên lớp mỗi thứ Ba và trong nhóm chat m�
 
 Tải về: [sơ đồ mới nhất (PNG)](Materials/Schematic_LED-Cube-6x6x6-V1_2026-01-25.png) · [phần thay đổi ngày 25/01/2026](Materials/Schematic%20change%202026-01-25.png) · [sơ đồ 17/11/2025 (PDF)](Materials/Schematic_LED-Cube-6x6x6-V1_2025-11-17.pdf) · [dự án EasyEDA][easyeda-url]
 
+> 🤖 **Ngày trên bản vẽ:** ô ngày trong khung tên của sơ đồ và PCB vẫn ghi `2025-10-13` ở mọi lần sửa (đó là ngày tạo bản vẽ, không phải ngày sửa); ngày sửa lấy theo tên file (17/11/2025, 25/01/2026). Chú thích Hình 5.4–5.5 trong báo cáo ghi "25/01/2025" là lỗi gõ, đúng ra là 25/01/2026.
+
 **Sơ đồ khối:**
 
 ```mermaid
@@ -329,7 +335,7 @@ flowchart TD
 | Chuyển mức    | Buffer cực thu hở **SN74LS07D** | MBI5026 cần V_IH ≥ 0.8 × VDD = 4 V khi cấp 5 V, nên mức 3.3 V từ vi điều khiển không đủ. Mỗi ngõ ra của buffer được kéo lên 5 V qua **hai điện trở 1.2 kΩ mắc nối tiếp (2.4 kΩ)**. Các kênh sử dụng: 1 = LATCH, 2 = SCK, 3 = MOSI, 6 = OE; ngõ vào 4A và 5A bỏ trống.                                                                                                                                                                                                                                       |
 | Công tắc tầng | P-MOSFET **IRF9Z24N**           | Phải chịu được dòng của cả một tầng khi sáng hết: 36 × 15 mA = **0.54 A**. Đây là giá trị tính cho trường hợp xấu nhất (theo Sheet); báo cáo ghi khối LED thực tế dùng tối đa 0.43 A. Điện tích cực G nhỏ (≈ 3 nC ở 3.3 V) nên thời gian đóng cắt chỉ khoảng 160 ns qua điện trở 180 Ω. Chân điều khiển ở mức THẤP thì tầng **sáng**; điện trở 7.5 kΩ kéo lên 5 V giữ mọi tầng **tắt** trong lúc vi điều khiển khởi động. Công suất tiêu tán ước tính ≈ 0.36 W, nên chỉ cần nhôm tản nhiệt TO-220 loại nhỏ. |
 | Tốc độ quét   | SPI                             | Gửi 48 bit mất 48 × 0.15 µs = 7.2 µs ở tốc độ tối đa (≈ 6.67 MHz), cộng 0.5 µs trễ, tổng cộng **7.7 µs cho mỗi lần cập nhật**. Firmware ESP32 dùng xung clock SPI 4 MHz.                                                                                                                                                                                                                                                                                                                                    |
-| Nguồn         | 5 V                             | Theo báo cáo, ESP32 và các IC tiêu thụ 0.12 A, khối LED tối đa 0.43 A (mỗi thời điểm chỉ sáng 1 tầng), nên công suất tối đa là **5 V × 0.55 A = 2.75 W**. Khi chạy bình thường, nguồn hiển thị 5.0 V / 0.14 A. Hai tụ 4700 µF bù dòng tăng đột ngột khi chuyển tầng; mỗi IC có một tụ 100 nF đặt sát chân nguồn.                                                                                                                                                                                            |
+| Nguồn         | 5 V                             | Theo báo cáo, ESP32 và các IC tiêu thụ 0.12 A, khối LED tối đa 0.43 A (mỗi thời điểm chỉ sáng 1 tầng), nên công suất tối đa là **5 V × 0.55 A = 2.75 W**. **🤖** Gần đây nhóm đo lại dòng thực tế khoảng **0.57 A** (gần bằng 36 × 15.75 mA khi một tầng sáng hết); ảnh nguồn trong báo cáo hiển thị 5.0 V / 0.14 A chỉ là một thời điểm chụp, không đại diện cho cả lúc chạy. Hai tụ 4700 µF bù dòng tăng đột ngột khi chuyển tầng; mỗi IC có một tụ 100 nF đặt sát chân nguồn.                                                                                                                                                                                            |
 | Cơ khí        | Khoảng cách LED 20.3 mm         | 20.3 mm ≈ 8 bước lỗ trên board test (bước lỗ 2.54 mm). Khối LED rộng tối thiểu 124.34 mm, nên **board test cần tối thiểu 14 × 14 cm**.                                                                                                                                                                                                                                                                                                                                                                      |
 
 </div>
@@ -535,7 +541,7 @@ Các hướng di chuyển được tính theo góc nhìn của người chơi đ
 
 Luật chơi (theo Sheet và code):
 
-- Rắn xuất phát với 3 đốt ở một vị trí ngẫu nhiên trên tầng dưới cùng, sau đó trái táo đầu tiên xuất hiện; táo không bao giờ nằm trên thân rắn.
+- Rắn xuất phát với 3 đốt ở một vị trí ngẫu nhiên trên tầng dưới cùng, sau đó trái táo đầu tiên xuất hiện; táo không bao giờ nằm trên thân rắn. **🤖** Theo code (`initSnake()`), đầu rắn đặt ngẫu nhiên trong vùng 3 × 3 chính giữa của tầng dưới cùng (`x`, `y` từ 1 đến 3, `z` = 0) và hướng đi ban đầu chỉ chọn ngẫu nhiên trong 3 hướng (`random(0, 3)` → FORWARD, BACKWARD hoặc RIGHT), không phải cả 6 hướng.
 - Cứ 600 ms rắn đi một bước. Mỗi lần chỉ nhận một nút; nếu bấm từ 2 nút trở lên cùng lúc thì lệnh bị bỏ qua. Rắn không thể quay đầu đi ngược lại và không đi chéo.
 - Khi đi xuyên qua một mặt của khối, rắn xuất hiện ở mặt đối diện.
 - Trái táo nhấp nháy. Ăn táo thì rắn dài thêm 1 đốt.
@@ -555,7 +561,7 @@ Luật chơi (theo Sheet và code):
 
 ### Bước 10 (tùy chọn): Thêm STM32
 
-Từ bản sửa đổi ngày 25/01/2026, có thể dùng **board STM32F103C8T6** để điều khiển khối LED; khi đó ESP32 chỉ lo phần Bluetooth. Bước này không bắt buộc để chơi game.
+Từ bản sửa đổi ngày 17/11/2025, mạch đã có chỗ cắm **board STM32F103C8T6** để STM32 điều khiển khối LED; khi đó ESP32 chỉ làm phần Bluetooth. Bản 25/01/2026 thêm đường I2C để ESP32 chuyển nút bấm từ điện thoại sang STM32, và thêm chân nhận biết để ESP32 tự biết khi nào có STM32 trên mạch. Bước này không bắt buộc để chơi game.
 
 > [!IMPORTANT]
 > Sơ đồ mạch dùng footprint của board **LCKFB-DKX-STM32F103C8T6** (40 chân). Nếu dùng board khác, hãy đối chiếu sơ đồ chân trước khi cắm: **🤖** board "Blue Pill" cũng dùng chip STM32F103C8T6 nhưng thứ tự chân khác, nên không cắm thẳng vào hàng rào trên mạch được nếu không đi dây lại.
@@ -584,6 +590,8 @@ Từ bản sửa đổi ngày 25/01/2026, có thể dùng **board STM32F103C8T6*
   <br/><em>Quy trình vận hành khối LED (nhóm vẽ). Bấm vào hình để xem ảnh gốc.</em>
 </div>
 
+> 🤖 Lưu đồ trên do nhóm vẽ tay nên thứ tự hơi khác code: trong `SPIOutput()`, code **tắt hết FET và đưa OE lên CAO (xoá hiển thị) trước**, rồi mới gửi 6 byte qua SPI, sau đó bật FET của tầng hiện tại, tạo xung LATCH và đưa OE xuống THẤP.
+
 Trong mỗi vòng, code thực hiện:
 
 1. `PWMCalc()`: chuyển 36 giá trị độ sáng của tầng hiện tại thành trạng thái bật/tắt ứng với bước PWM hiện tại.
@@ -591,9 +599,11 @@ Trong mỗi vòng, code thực hiện:
 3. `SPIOutput()`: tắt **tất cả** FET và đưa OE lên CAO (tắt hết) → gửi 6 byte → bật FET của tầng hiện tại → tạo xung LATCH → đưa OE xuống THẤP. Việc tắt hết trước khi chuyển tầng giúp dữ liệu của tầng cũ không lóe lên ở tầng mới (gây sáng mờ ở những LED lẽ ra phải tắt).
 4. Cứ mỗi 1 000 000 / (60 × 6) ≈ 2 778 µs, code chuyển sang tầng kế tiếp, nhờ vậy cả 6 tầng được làm mới 60 lần mỗi giây.
 
-**PWM chống nhấp nháy.** MBI5026 không hỗ trợ PWM, nên độ sáng được tạo bằng cách gửi lại dữ liệu của mỗi tầng nhiều lần, mỗi lần ứng với một bước PWM. Với độ phân giải 8 bit, mỗi chu kỳ có 2⁸ = 256 bước; một LED có độ sáng d % sẽ bật trong `onBits = d × 256 / 100` bước. Thay vì bật liền một mạch (gây nhấp nháy rõ ở độ sáng thấp), các bước bật được **phân bố đều** trong chu kỳ: LED bật khi `(bước × onBits) mod 256 < onBits`. Ý tưởng này được thử nghiệm trước bằng Python ([`pwm plotter.py`](LED%20Cube%20PWM%20Temporal%20Distribution%20Linearization/pwm%20plotter.py)); phần tính toán nằm trong Sheet.
+**PWM chống nhấp nháy.** MBI5026 không hỗ trợ PWM, nên độ sáng được tạo bằng cách gửi lại dữ liệu của mỗi tầng nhiều lần, mỗi lần ứng với một bước PWM. Với độ phân giải 8 bit, mỗi chu kỳ có 2⁸ = 256 bước; một LED có độ sáng d % sẽ bật trong `onBits = d × 256 / 100` bước. Thay vì bật liền một mạch (gây nhấp nháy rõ ở độ sáng thấp), các bước bật được **phân bố đều** trong chu kỳ: LED bật khi `(bước × onBits) mod 256 < onBits`. Ý tưởng này được thử nghiệm trước bằng Python ([`pwm plotter.py`](LED%20Cube%20PWM%20Temporal%20Distribution%20Linearization/pwm%20plotter.py), một bản thử nghiệm 6 bit = 64 bước chứ không phải 8 bit như firmware); phần tính toán nằm trong Sheet.
 
 **Các thông số** khai báo ở đầu file `.ino`: `SPIConfig spi = {4*MHz, MSBFIRST, SPI_MODE0, 60, 8, 5, 50};` (xung clock 4 MHz, fps 60, pwmRes 8, minDuty 5 %, maxBodyDuty 50 %). Các bộ đếm thời gian trong `initCounters()`: đọc Dabble mỗi 2 ms, rắn đi mỗi 600 ms, táo nháy mỗi 150 ms, mỗi khung hiệu ứng 250 ms.
+
+> 🤖 **Lưu ý về 60 fps × 8 bit:** với SPI 4 MHz, hai con số này không đạt được cùng lúc. Cần 60 × 6 × 256 = 92 160 lần gửi mỗi giây (≈ 10.9 µs mỗi lần), trong khi gửi 48 bit ở 4 MHz đã mất 12 µs, chưa kể thời gian tắt/bật FET và xung LATCH. Thực tế vòng lặp chỉ đạt tối đa khoảng 83 000 lần/giây, và bước PWM tăng sau mỗi lần gửi (tầng chỉ chuyển khi hết 2 778 µs), nên PWM không đủ 256 bước cho mỗi tầng trong mỗi khung hình; giảm `pwmRes` (ví dụ 6 bit = 64 bước) nếu thấy nhấp nháy.
 
 Xem chi tiết tại [firmware.md](docs/reference/firmware.md) (do AI tạo, bằng tiếng Anh; hãy đối chiếu với code).
 
@@ -622,7 +632,7 @@ Mở Serial Monitor ở **115200 baud**, chế độ xuống dòng **"New Line"*
 
 </div>
 
-Khi có cắm STM32 (chế độ Bluetooth-only), các lệnh `fet`, `mbi` và `config` bị vô hiệu hóa vì khi đó STM32 điều khiển khối LED. Các lệnh `effect`, `game` và `w a s d q e` cũng không có tác dụng lên khối LED, vì ESP32 chỉ chuyển trạng thái nút sang STM32.
+Khi có cắm STM32 (chế độ Bluetooth-only), các lệnh `fet`, `mbi` và `config` bị vô hiệu hóa vì khi đó STM32 điều khiển khối LED. Các lệnh `effect`, `game` và `w s a d e q` cũng không có tác dụng lên khối LED, vì ESP32 chỉ chuyển trạng thái nút sang STM32.
 
 <a id="vi-custom"></a>
 
@@ -751,7 +761,7 @@ Nguồn tham khảo: phần giải thích cấu tạo khối LED dựa trên [wi
 # 🇬🇧 English version
 
 > [!WARNING]
-> **This README was generated with AI (Claude) and may contain mistakes.** It was written from the team's report, Google Sheet, schematics and source code, but an AI summary can still get a number, a pin or a step wrong. The team's own materials were written and checked by people, so they are the **source of truth**. Before you buy parts, solder or power anything, check the facts in:
+> 🤖 **This README was generated with AI (Claude) and may contain mistakes.** It was written from the team's report, Google Sheet, schematics and source code, but an AI summary can still get a number, a pin or a step wrong. The team's own materials were written and checked by people, so they are the **source of truth**. Before you buy parts, solder or power anything, check the facts in:
 >
 > - 📊 the [Project Management Google Sheet][sheet-url]: learning resources, timeline, calculations, purchase list
 > - 📄 the [report (PDF, 25/01/2026)](Materials/B%C3%81O%20C%C3%81O%20LED%20Cube_2026-01-25.pdf), in Vietnamese
@@ -779,12 +789,12 @@ Nguồn tham khảo: phần giải thích cấu tạo khối LED dựa trên [wi
    - [Step 8: First power-on test](#en-step8)
    - [Step 9: Play Snake](#en-step9)
    - [Step 10 (optional): Add the STM32](#en-step10)
-6. [Firmware explained, with the flowcharts](#en-firmware)
+6. [Firmware explained](#en-firmware)
 7. [Serial debug console](#en-serial)
 8. [Extending the design](#en-custom)
 9. [Troubleshooting](#en-trouble)
 10. [Repository structure](#en-repo)
-11. [Resources, license and authors](#en-resources)
+11. [Resources](#en-resources)
 
 </details>
 
@@ -900,6 +910,8 @@ In this project's cube:
 - **6 layers** share their **anodes (+)**. Each layer is switched to +5 V by a **P-channel MOSFET** (IRF9Z24N).
 - The microcontroller lights layer 0, then layer 1 … layer 5, and repeats the cycle 60 times per second (the STM32 firmware is set to 180). Persistence of vision makes the whole pattern appear at once.
 
+> 🤖 **Note on "180 times per second":** 180 is just the value declared in `STM32F103C8T6/Core/Src/config.c` (`.fps = 180`, used to compute the 925 "µs" layer interval). In practice the STM32's TIM2 runs at about 0.889 MHz (64 MHz / 72) and `micros()` reads that counter directly, so 925 ticks last about 1.04 ms per layer → the real refresh rate is only about **160 times per second**. On top of that, sending 48 bits over 4 MHz SPI already takes 12 µs, so 180 × 6 × 256 = 276,480 updates/s (≈ 3.6 µs each) is **not achievable**. Treat the actual speed as lower than these numbers suggest; if you see flicker, lower `pwmRes` or `fps`.
+
 For an n × n × n cube you need **2n³ solder joints** and **n² + n control lines** (report, Table 3.1): 5³ → 250 joints / 30 lines, **6³ → 432 joints / 42 lines**, 7³ → 686 joints / 56 lines.
 
 <a id="en-prereq"></a>
@@ -914,7 +926,7 @@ No prior experience is assumed. The [learning path](#en-learning) lists the back
 
 - Soldering iron (temperature-controlled is easier), thin solder (the team used 63/37, 0.3 mm), flux, desoldering pump or wick
 - Multimeter with continuity (beep) and diode-test (`▷|`) modes, to check the board and every LED
-- A 5 V supply. The report gives a maximum draw of **0.55 A** (0.12 A for the electronics plus up to 0.43 A for the cube), and the whole board drew about 0.14 A in normal running. Any of these works:
+- A 5 V supply. The report gives a maximum draw of **0.55 A** (0.12 A for the electronics plus up to 0.43 A for the cube). **🤖** The 0.43 A figure in the report is an estimate; a recent measurement showed the draw reaching about **0.57 A** (close to 36 × 15.75 mA = 0.567 A with one full layer lit), so pick a 5 V supply rated for at least **1 A**. The 0.14 A shown on the supply photo in the report is a single moment in time, not representative of a whole run. Any of these works:
   - the USB-C port of the ESP32, from a phone charger or a laptop
   - a bench supply set to 5 V on the board's +5V/GND terminals (the report used a NICE-POWER 30 V/10 A unit)
   - both at the same time, which the author confirmed is safe
@@ -973,6 +985,8 @@ Not in the purchase list: the 5 V bench supply (already owned) and the **STM32 c
 > [!NOTE]
 > The EasyEDA BOM export ([`BOM_LED-Cube-6x6x6-V1_2025-11-17.csv`](Materials/BOM_LED-Cube-6x6x6-V1_2025-11-17.csv)) is incomplete: it leaves out the two 4700 µF capacitors, and it lists the 1x14 header's part number as "1\*11P". Buy from the Sheet's list instead.
 
+> 🤖 The report's purchase table lists the acrylic plate as **121 × 121 mm**, while the drawing PDF and the design text say **121.5 × 121.5 mm** (matching 10 + 5 × 20.3 + 10); order 121.5 × 121.5 mm as in [Step 3](#en-step3).
+
 <a id="en-build"></a>
 
 ## 🔨 Build guide
@@ -983,7 +997,7 @@ Not in the purchase list: the 5 V bench supply (already owned) and the **STM32 c
 
 The project was planned in a single [Google Sheet][sheet-url] from the start. A copy (**File → Make a copy**) can serve as a template:
 
-1. **Idea analysis, "FR DP A R R C" tab.** For every function you want, write the requirement, the analysis, the risk and the solution. Then score each idea on complexity, workload and time needed. The team compared "show images/video/GIF" (total score 14; higher = more effort) with "3D Snake game" (total 10) and chose Snake, the lower-effort option (report, Tables 3.1 and 3.2).
+1. **Idea analysis, "FR DP A R R C" tab.** For every function you want, write the requirement, the analysis, the risk and the solution. Then score each idea on complexity, workload and time needed. The team compared "show images/video/GIF" (total score 14; higher = more effort) with "3D Snake game" (total 10) and chose Snake, the lower-effort option (report, Table 3.2).
 2. **Task table.** Columns: task, status, start date, due date, _desired result_, note, member. Write down the desired result (what counts as done) before you start. Example from the Sheet for the snake code: _no reversing; hitting one wall comes out the other side; only one button at a time; no diagonal moves_.
 3. **Purchase list.** Item, shop, who paid, quantity, unit price, total, bought ✓.
 4. **Knowledge table.** Topic, description, channel, link: the source of the [learning path](#en-learning).
@@ -1023,6 +1037,8 @@ The team reported progress in class every Tuesday and in the group chat every Sa
 
 Files: [latest schematic (PNG)](Materials/Schematic_LED-Cube-6x6x6-V1_2026-01-25.png) · [what changed on 25/01/2026](Materials/Schematic%20change%202026-01-25.png) · [17/11/2025 schematic (PDF)](Materials/Schematic_LED-Cube-6x6x6-V1_2025-11-17.pdf) · [EasyEDA project][easyeda-url]
 
+> 🤖 **Dates on the drawings:** the date box in the schematic/PCB title block still says `2025-10-13` in every revision (it is the creation date, not the revision date; the revision date is in the file name: 17/11/2025 or 25/01/2026). The captions of Figures 5.4–5.5 in the report say "25/01/2025", a typo for 25/01/2026.
+
 **Block diagram:**
 
 ```mermaid
@@ -1047,7 +1063,7 @@ flowchart TD
 | Level shifter | **SN74LS07D** open-collector buffer | The MBI5026 needs V_IH ≥ 0.8 × VDD = 4 V at 5 V, so a 3.3 V pin is not enough. Each buffer output is pulled up to 5 V through **two 1.2 kΩ resistors in series (2.4 kΩ)**. Channels used: 1 = LATCH, 2 = SCK, 3 = MOSI, 6 = OE. Inputs 4A and 5A are unused.                                                                                                                                                                               |
 | Layer switch  | **IRF9Z24N** P-MOSFET               | Must carry one full layer, 36 × 15 mA = **0.54 A** (Sheet value; this is the worst-case design figure, the report gives 0.43 A maximum for the cube). Gate charge is low (≈ 3 nC at 3.3 V), so it switches in ≈ 160 ns through a 180 Ω gate resistor. A LOW on the gate pin turns the layer **on**; the 7.5 kΩ pull-up to 5 V keeps every layer **off** while the microcontroller boots. Estimated heat ≈ 0.36 W → small TO-220 heatsinks. |
 | Scan speed    | SPI                                 | Shifting 48 bits takes 48 × 0.15 µs = 7.2 µs at the fastest (≈ 6.67 MHz), + 0.5 µs overhead = **7.7 µs per update**. The firmware uses a 4 MHz SPI clock.                                                                                                                                                                                                                                                                                  |
-| Power         | 5 V                                 | The report gives 0.12 A for the ESP32 and ICs plus up to 0.43 A for the cube (only one layer is lit at a time), so **5 V × 0.55 A = 2.75 W** maximum. The bench supply showed 5.0 V / 0.14 A in normal running. Two 4700 µF capacitors absorb the current steps when layers switch, and there is a 100 nF capacitor next to each IC.                                                                                                       |
+| Power         | 5 V                                 | The report gives 0.12 A for the ESP32 and ICs plus up to 0.43 A for the cube (only one layer is lit at a time), so **5 V × 0.55 A = 2.75 W** maximum. **🤖** A recent measurement showed about **0.57 A** (close to 36 × 15.75 mA with one full layer lit); the 5.0 V / 0.14 A shown by the bench supply in the report's photo is a single moment, not representative of a whole run. Two 4700 µF capacitors absorb the current steps when layers switch, and there is a 100 nF capacitor next to each IC.                                                                                                       |
 | Mechanics     | 20.3 mm LED pitch                   | 20.3 mm ≈ 8 perfboard holes (2.54 mm each). Minimum cube footprint 124.34 mm → **perfboard at least 14 × 14 cm**.                                                                                                                                                                                                                                                                                                                          |
 
 </div>
@@ -1129,7 +1145,7 @@ The finished board (frames from the [video on Google Drive][drive-url]):
 
 <div align="center">
   <img src="Materials/Ch%C3%BA%20th%C3%ADch%20LED%20Cube.png" alt="Annotated build" width="640" />
-  <br/><em>1 P-MOSFETs · 2 power input · 3 ESP32 · 4 buffer IC (SN74LS07) · 5 LED driver ICs (MBI5026) · 6 power supply · 7 LED cube</em>
+  <br/><em>1 P-MOSFET · 2 power input · 3 ESP32 · 4 buffer IC (SN74LS07) · 5 LED driver ICs (MBI5026) · 6 power supply · 7 LED cube</em>
 </div>
 
 <a id="en-step5"></a>
@@ -1251,7 +1267,7 @@ The 6 directions are as seen by the player looking at the cube (report §5.3.2):
 
 Rules (from the Sheet and the code):
 
-- The snake starts with 3 segments at a random spot on the bottom layer, then the first food appears, never on the snake.
+- The snake starts with 3 segments at a random spot on the bottom layer, then the first food appears, never on the snake. **🤖** In the code (`initSnake()`), the head is placed randomly in the middle 3 × 3 of the bottom layer (`x`, `y` = 1…3, `z` = 0) and the initial direction is picked from only 3 directions (`random(0, 3)` → FORWARD, BACKWARD or RIGHT), not all 6.
 - It moves one step every 600 ms. Only one button at a time counts; pressing two or more is ignored. It can't turn back into itself and has no diagonal moves.
 - Going through a wall brings it out of the opposite wall.
 - The food blinks. Eating it makes the snake one segment longer.
@@ -1276,8 +1292,11 @@ flowchart TD
     F -- No --> G[Update the game]
     G --> H{Is the game over?}
     H -- No --> G
-    H -- Yes --> I[Fireworks]
-    I --> C
+    H -- Yes --> I{"Snake length >= 6?"}
+    I -- Yes --> J[Fireworks]
+    I -- No --> K[Keep the last frame on the cube]
+    J --> C
+    K --> C
 ```
 
 </details>
@@ -1319,7 +1338,7 @@ flowchart TD
 
 ### Step 10 (optional): Add the STM32
 
-In the 25/01/2026 revision an **STM32F103C8T6 core board** can drive the cube while the ESP32 only handles Bluetooth. It is not required for the game.
+Starting with the 17/11/2025 revision, the board already has a socket for an **STM32F103C8T6 core board** that can drive the cube while the ESP32 only handles Bluetooth. The 25/01/2026 revision added the I2C link so the ESP32 can pass button presses from the phone to the STM32, plus a detect pin so the ESP32 knows when the STM32 is plugged in. This step is not required for the game.
 
 > [!IMPORTANT]
 > The footprint in the schematic is the **LCKFB-DKX-STM32F103C8T6** core board (40 pins). Check its pinout against the schematic before using another board: **🤖** a "Blue Pill" also uses the STM32F103C8T6 but its pins are in a different order, so it won't fit the same headers without rewiring.
@@ -1348,23 +1367,25 @@ In the 25/01/2026 revision an **STM32F103C8T6 core board** can drive the cube wh
   <br/><em>LED cube refresh, as drawn by the team (Vietnamese). Click to open it full size. English version below.</em>
 </div>
 
+> 🤖 The team's hand-drawn flowchart differs slightly from the code order: in `SPIOutput()`, the code first **turns all FETs off and sets OE HIGH (blank)**, then sends the 6 SPI bytes, then turns on the current layer's FET, pulses LATCH and sets OE LOW.
+
 <details>
 <summary><b>LED cube refresh in English</b></summary>
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Receive the 6x6 binary LED matrix and the layer index i]
-    B --> C[Build a 48-bit string in coordinate order]
-    C --> D[Reverse the order of the 48 bits]
-    D --> E[Split into 6 bytes]
-    E --> F[Start SPI]
-    F --> G[Send the 6 bytes over SPI]
-    G --> H[Turn off all FETs and turn on FET i]
-    H --> I[i += 1]
-    I --> J{"i >= 6?"}
-    J -- Yes --> K[i = 0]
-    K --> B
+    A([Start]) --> B[Take layer i of the canvas and the current PWM step]
+    B --> C["PWMCalc: turn brightness into on/off bits for this step"]
+    C --> D["SPIByteMapping: 48 bits in coordinate order, reversed, packed into 6 bytes"]
+    D --> E[Turn off all FETs, set OE HIGH, set LATCH LOW]
+    E --> F[Send the 6 bytes over SPI]
+    F --> G[Turn on FET i]
+    G --> H[Pulse LATCH]
+    H --> I[Set OE LOW]
+    I --> J{"Layer interval elapsed?"}
     J -- No --> B
+    J -- Yes --> K["Advance to the next layer (i = i + 1, wrap 5 to 0)"]
+    K --> B
 ```
 
 </details>
@@ -1376,9 +1397,11 @@ What the code does in each pass:
 3. `SPIOutput()`: turn **all** FETs off and set OE HIGH (blank) → send the 6 bytes → turn on this layer's FET → pulse LATCH → set OE LOW. Blanking first stops the previous layer's data from flashing on the new layer (faint light on LEDs that should be off).
 4. Move to the next layer every 1 000 000 / (60 × 6) ≈ 2 778 µs, so all 6 layers are shown 60 times a second.
 
-**Low-flicker PWM.** The MBI5026 has no PWM of its own, so brightness comes from re-sending each layer's data once per PWM step. With 8-bit resolution there are 2⁸ = 256 steps, and an LED at d % is ON in `onBits = d × 256 / 100` of them. Instead of one ON block (visible flicker at low brightness), the ON steps are **spread evenly**: an LED is on when `(step × onBits) mod 256 < onBits`. The idea was first tested in Python ([`pwm plotter.py`](LED%20Cube%20PWM%20Temporal%20Distribution%20Linearization/pwm%20plotter.py)) and its calculations are in the Sheet.
+**Low-flicker PWM.** The MBI5026 has no PWM of its own, so brightness comes from re-sending each layer's data once per PWM step. With 8-bit resolution there are 2⁸ = 256 steps, and an LED at d % is ON in `onBits = d × 256 / 100` of them. Instead of one ON block (visible flicker at low brightness), the ON steps are **spread evenly**: an LED is on when `(step × onBits) mod 256 < onBits`. The idea was first tested in Python ([`pwm plotter.py`](LED%20Cube%20PWM%20Temporal%20Distribution%20Linearization/pwm%20plotter.py), a 6-bit prototype with 64 steps, not the 8-bit firmware version) and its calculations are in the Sheet.
 
 **Settings** at the top of the `.ino`: `SPIConfig spi = {4*MHz, MSBFIRST, SPI_MODE0, 60, 8, 5, 50};` (4 MHz clock, fps 60, pwmRes 8, minDuty 5 %, maxBodyDuty 50 %). Timers in `initCounters()`: Dabble read every 2 ms, snake step 600 ms, food blink 150 ms, effect frame 250 ms.
+
+> 🤖 **Note on 60 fps × 8 bits:** at 4 MHz SPI both numbers cannot hold at once. 60 × 6 × 256 = 92,160 frames/s needs about 10.9 µs each, but 48 bits at 4 MHz already take 12 µs, even before FET/LATCH overhead. In practice the loop manages about 83,000 frames/s at most, and the PWM phase advances on every frame (the layer changes only on a 2,778 µs timer), so a full 256-step PWM per layer per frame is not reached; lower `pwmRes` (for example 6 bits = 64 steps) if you see flicker.
 
 More detail: [firmware.md](docs/reference/firmware.md) (AI-generated, check it against the code).
 
@@ -1407,7 +1430,7 @@ Open the Serial Monitor at **115200 baud** with line ending **"New Line"**. Word
 
 </div>
 
-In Bluetooth-only mode (STM32 plugged in), `fet`, `mbi` and `config` are blocked, because the STM32 drives the cube. `effect`, `game` and the `w a s d q e` keys also have no visible effect, since the ESP32 only forwards button states to the STM32.
+In Bluetooth-only mode (STM32 plugged in), `fet`, `mbi` and `config` are blocked, because the STM32 drives the cube. `effect`, `game` and the `w s a d e q` keys also have no visible effect, since the ESP32 only forwards button states to the STM32.
 
 <a id="en-custom"></a>
 
